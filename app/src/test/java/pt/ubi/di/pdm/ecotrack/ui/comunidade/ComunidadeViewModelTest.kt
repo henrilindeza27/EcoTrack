@@ -15,6 +15,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import pt.ubi.di.pdm.ecotrack.community.AddFriendResult
 import pt.ubi.di.pdm.ecotrack.community.CommunityRepository
 import pt.ubi.di.pdm.ecotrack.community.FakeCommunityApi
 import pt.ubi.di.pdm.ecotrack.community.RankScope
@@ -56,7 +57,7 @@ class ComunidadeViewModelTest {
 
     private fun TestScope.vm(): ComunidadeViewModel {
         val r = repo()
-        val vm = ComunidadeViewModel({ r.forUser("u", it) }, actions, online, { now }, zone)
+        val vm = ComunidadeViewModel({ r.forUser("u", it) }, actions, online, { now }, zone, friends = api)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect {} }
         return vm
     }
@@ -173,10 +174,14 @@ class ComunidadeViewModelTest {
 
     @Test fun chipIsCachedForOldCacheThatNeedsNoRefresh() = runTest {
         seed(RankScope.AMIGOS, agoMs = 10 * 60 * 1000L)
+        seed(RankScope.GLOBAL, agoMs = 10 * 60 * 1000L)
         val vm = vm()
         advanceUntilIdle()
+        assertEquals("Amigos atualiza sempre ao abrir", 1, api.calls)
 
-        assertEquals(0, api.calls)
+        vm.setScope(RankScope.GLOBAL)
+        advanceUntilIdle()
+        assertEquals("Global com cache recente não volta a pedir", 1, api.calls)
         assertEquals(ScreenMode.CONTENT, vm.state.value.mode)
         assertEquals(RankChip.CACHED, vm.state.value.chip)
     }
@@ -229,5 +234,27 @@ class ComunidadeViewModelTest {
         assertEquals(ScreenMode.CONTENT, vm.state.value.mode)
         assertEquals(RankChip.SYNCED, vm.state.value.chip)
         assertEquals(2, api.calls)
+    }
+
+    @Test fun friendCodeAddAndRemove() = runTest {
+        val vm = vm()
+        vm.setScope(RankScope.GLOBAL)
+        advanceUntilIdle()
+        assertEquals(FakeCommunityApi.MY_CODE, vm.friendCode.value)
+
+        val results = mutableListOf<AddFriendResult>()
+        vm.addFriend(FakeCommunityApi.MY_CODE) { results += it }
+        vm.addFriend("ZZZZZZ") { results += it }
+        vm.addFriend(" carta7 ") { results += it }
+        advanceUntilIdle()
+        assertEquals(listOf(AddFriendResult.SELF, AddFriendResult.NOT_FOUND, AddFriendResult.ADDED), results)
+        assertEquals("depois de adicionar mostra os Amigos", RankScope.AMIGOS, vm.state.value.scope)
+        assertEquals("carla", vm.state.value.all().single { it.name == "Carla" }.id)
+
+        var removed = false
+        vm.removeFriend("carla") { removed = it }
+        advanceUntilIdle()
+        assertEquals(true, removed)
+        assertEquals(null, vm.state.value.all().firstOrNull { it.name == "Carla" })
     }
 }

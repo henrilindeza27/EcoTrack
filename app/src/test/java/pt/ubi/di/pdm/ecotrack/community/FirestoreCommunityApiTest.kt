@@ -14,7 +14,7 @@ class FirestoreCommunityApiTest {
             "c" to mapOf<String, Any?>("name" to "Sem valor"),
             "d" to null,
         )
-        assertEquals(listOf(RankEntry("Rui", 7.5), RankEntry("Ana", 2.0)), rankingFrom(docs, "me"))
+        assertEquals(listOf(RankEntry("Rui", 7.5, id = "b"), RankEntry("Ana", 2.0, id = "a")), rankingFrom(docs, "me"))
     }
 
     @Test fun rankingCarriesPhotoWhenPresent() {
@@ -22,7 +22,25 @@ class FirestoreCommunityApiTest {
             "a" to mapOf("name" to "Ana", "co2Kg" to 3.0, "photo" to "abc"),
             "b" to mapOf("name" to "Rui", "co2Kg" to 2.0, "photo" to ""),
         )
-        assertEquals(listOf(RankEntry("Ana", 3.0, "abc"), RankEntry("Rui", 2.0, null)), rankingFrom(docs, "me"))
+        assertEquals(listOf(RankEntry("Ana", 3.0, "abc", "a"), RankEntry("Rui", 2.0, null, "b")), rankingFrom(docs, "me"))
+    }
+
+    @Test fun friendsUseThisWeekValueOrZeroAndPreferLeaderboardName() {
+        val friends = listOf("a" to "Ana", "b" to "Rui", "c" to "Sem entrada")
+        val board = mapOf(
+            "a" to mapOf<String, Any?>("name" to "Ana Maria", "co2Kg" to 4.0, "week" to "2026-11-23", "photo" to "p"),
+            "b" to mapOf<String, Any?>("name" to "Rui", "co2Kg" to 9.0, "week" to "2026-11-16"),
+        )
+        assertEquals(
+            listOf(RankEntry("Ana Maria", 4.0, "p", "a"), RankEntry("Rui", 0.0, null, "b"), RankEntry("Sem entrada", 0.0, null, "c")),
+            friendsFrom(friends, board, "2026-11-23"),
+        )
+    }
+
+    @Test fun friendCodeIsNormalizedAndValidated() {
+        assertEquals("ABC234", normalizeFriendCode("  abc-234 "))
+        assertEquals(null, normalizeFriendCode("ABC23"))
+        assertEquals(null, normalizeFriendCode("ABC10O")) // 0, 1 e O não fazem parte do alfabeto
     }
 
     @Test fun rankingKeepsOnlyTop() {

@@ -35,6 +35,9 @@ class CommunityRepositoryTest {
         val withPhotos = listOf(RankEntry("Ana", 1.0, "xyz"), RankEntry("Rui", 2.0))
         val online = object : CommunityApi {
             override suspend fun weeklyRanking(scope: RankScope) = FetchResult.Success(withPhotos)
+            override suspend fun myFriendCode() = null
+            override suspend fun addFriend(code: String) = AddFriendResult.FAILED
+            override suspend fun removeFriend(id: String) = false
         }
         repo(online).forUser("u1", RankScope.GLOBAL).refresh()
 

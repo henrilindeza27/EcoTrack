@@ -7,7 +7,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +19,7 @@ import pt.ubi.di.pdm.ecotrack.auth.AuthError
 import pt.ubi.di.pdm.ecotrack.auth.AuthRepository
 import pt.ubi.di.pdm.ecotrack.auth.AuthResult
 import pt.ubi.di.pdm.ecotrack.data.ActionRepository
+import pt.ubi.di.pdm.ecotrack.restartForSession
 
 /** Terminar sessão / eliminar conta, partilhado pelo Perfil e pela Segurança. */
 class SessionExit(
@@ -80,12 +80,7 @@ internal fun Fragment.confirmSignOut(unsynced: Int, onConfirmed: () -> Unit) {
     builder.setNegativeButton(R.string.perfil_cancelar, null).show()
 }
 
-internal fun Fragment.goToWelcome() {
-    findNavController().navigate(
-        R.id.boasVindasFragment, null,
-        androidx.navigation.navOptions { popUpTo(R.id.nav_graph) { inclusive = true } },
-    )
-}
+internal fun Fragment.goToWelcome() = restartForSession()
 
 /** Pede POST_NOTIFICATIONS (Android 13+) quando o utilizador liga o lembrete; [onDenied] reverte o switch. */
 internal class NotificationAsk(private val fragment: Fragment, private val onDenied: () -> Unit) {

@@ -1,11 +1,13 @@
 package pt.ubi.di.pdm.ecotrack
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import pt.ubi.di.pdm.ecotrack.databinding.ActivityMainBinding
@@ -54,4 +56,16 @@ class MainActivity : AppCompatActivity() {
             R.id.comunidadeFragment to R.id.conquistasFragment,
         )
     }
+}
+
+/**
+ * Ao entrar ou sair de uma conta: abre uma MainActivity nova (começa no Início ou nas boas-vindas,
+ * conforme a sessão). Só navegar não chega: a barra inferior guarda o estado de cada separador
+ * (ecrãs e ViewModels), e a conta seguinte veria os da anterior.
+ */
+fun Fragment.restartForSession() {
+    val activity = requireActivity()
+    activity.startActivity(
+        Intent(activity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+    )
 }

@@ -1,5 +1,6 @@
 package pt.ubi.di.pdm.ecotrack.ui.auth
 
+import pt.ubi.di.pdm.ecotrack.restartForSession
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,7 +16,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.navOptions
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import pt.ubi.di.pdm.ecotrack.R
@@ -58,9 +58,7 @@ class EntrarFragment : Fragment() {
         if (state.done) {
             if (!navigated) {
                 navigated = true
-                findNavController().navigate(
-                    R.id.inicioFragment, null, navOptions { popUpTo(R.id.nav_graph) { inclusive = true } },
-                )
+                restartForSession()
             }
             return
         }

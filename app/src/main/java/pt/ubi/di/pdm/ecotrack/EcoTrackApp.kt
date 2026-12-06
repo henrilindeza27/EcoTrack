@@ -72,6 +72,7 @@ class AppContainer(val context: Context) {
                 onSignedIn = onSignedIn,
                 onSignedOut = onSignedOut,
                 deleteCloudData = {
+                    FirestoreCommunityApi.deleteFriendsAndCode(firestore, it)
                     FirestoreCommunityApi.deleteEntry(firestore, it)
                     profilePhotos.clear(it)
                     FirestoreRemoteApi(firestore, it).deleteAllData()

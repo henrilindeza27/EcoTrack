@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import android.graphics.Bitmap
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.text.InputFilter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,8 @@ import android.widget.LinearLayout
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -21,12 +24,17 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.R as MR
 import kotlinx.coroutines.launch
 import pt.ubi.di.pdm.ecotrack.R
 import pt.ubi.di.pdm.ecotrack.appContainer
+import pt.ubi.di.pdm.ecotrack.community.AddFriendResult
+import pt.ubi.di.pdm.ecotrack.community.FRIEND_CODE_LENGTH
 import pt.ubi.di.pdm.ecotrack.community.RankScope
 import pt.ubi.di.pdm.ecotrack.community.communityRepository
+import pt.ubi.di.pdm.ecotrack.databinding.DialogAdicionarAmigoBinding
 import pt.ubi.di.pdm.ecotrack.databinding.FragmentComunidadeBinding
 import pt.ubi.di.pdm.ecotrack.databinding.ItemComunidadeLinhaBinding
 import pt.ubi.di.pdm.ecotrack.databinding.ItemComunidadePodioBinding
@@ -51,6 +59,7 @@ class ComunidadeFragment : Fragment() {
                     stores = { repository.forUser(userId, it) },
                     actions = appContainer.actionRepository,
                     online = requireContext().applicationContext.observeOnline(),
+                    friends = repository.api,
                 )
             }
         }
@@ -75,24 +84,97 @@ class ComunidadeFragment : Fragment() {
         }
         binding.faixa.buttonTentar.setOnClickListener { viewModel.retry() }
         binding.buttonEmptyTentar.setOnClickListener { viewModel.retry() }
-        binding.buttonConvidar.setOnClickListener { invite() }
+        binding.buttonPartilharCodigo.setOnClickListener { invite() }
+        binding.buttonAdicionar.setOnClickListener { askFriendCode() }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.state.collect(::render) }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.loadFriendCode()
+                launch { viewModel.state.collect(::render) }
+                viewModel.friendCode.collect { code ->
+                    binding.textCodigo.text = code ?: getString(R.string.comunidade_codigo_vazio)
+                    binding.blocoCodigo.contentDescription = code?.let { getString(R.string.comunidade_codigo_desc, it.toList().joinToString(" ")) }
+                }
+            }
         }
     }
 
-    /** Só abre o seletor do sistema; funciona sem ligação. */
+    /** Só abre o seletor do sistema; funciona sem ligação (sem código, convida sem ele). */
     private fun invite() {
+        val code = viewModel.friendCode.value
+        val text = code?.let { getString(R.string.comunidade_convidar_texto, it) }
+            ?: getString(R.string.comunidade_convidar_texto_sem_codigo)
         val send = Intent(Intent.ACTION_SEND)
             .setType("text/plain")
-            .putExtra(Intent.EXTRA_TEXT, getString(R.string.comunidade_convidar_texto))
+            .putExtra(Intent.EXTRA_TEXT, text)
         startActivity(Intent.createChooser(send, getString(R.string.comunidade_convidar_escolher)))
+    }
+
+    private fun askFriendCode() {
+        val dialogBinding = DialogAdicionarAmigoBinding.inflate(layoutInflater)
+        // Também com teclado físico, onde textCapCharacters não se aplica.
+        dialogBinding.editCodigo.filters = arrayOf(InputFilter.AllCaps(), InputFilter.LengthFilter(FRIEND_CODE_LENGTH))
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.comunidade_adicionar)
+            .setView(dialogBinding.root)
+            .setNegativeButton(R.string.comunidade_cancelar, null)
+            .setPositiveButton(R.string.comunidade_adicionar_ok) { _, _ -> addFriend(dialogBinding.editCodigo.text?.toString().orEmpty()) }
+            .create()
+        dialogBinding.editCodigo.setOnEditorActionListener { _, _, _ ->
+            dialog.dismiss()
+            addFriend(dialogBinding.editCodigo.text?.toString().orEmpty())
+            true
+        }
+        dialog.show()
+        dialogBinding.editCodigo.requestFocus()
+    }
+
+    private fun addFriend(code: String) {
+        binding.buttonAdicionar.isEnabled = false
+        viewModel.addFriend(code) { result ->
+            val b = _binding ?: return@addFriend
+            b.buttonAdicionar.isEnabled = true
+            val message = when (result) {
+                AddFriendResult.ADDED -> R.string.comunidade_adicionado
+                AddFriendResult.NOT_FOUND -> R.string.comunidade_nao_encontrado
+                AddFriendResult.SELF -> R.string.comunidade_proprio_codigo
+                AddFriendResult.FAILED -> R.string.comunidade_falhou
+            }
+            Snackbar.make(b.root, message, Snackbar.LENGTH_LONG).setAnchorView(b.buttonAdicionar).show()
+        }
+    }
+
+    private fun confirmRemove(row: RankRow) {
+        val id = row.id ?: return
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.comunidade_remover_titulo, row.name))
+            .setMessage(R.string.comunidade_remover_texto)
+            .setNegativeButton(R.string.comunidade_cancelar, null)
+            .setPositiveButton(R.string.comunidade_remover) { _, _ ->
+                viewModel.removeFriend(id) { ok ->
+                    val b = _binding ?: return@removeFriend
+                    Snackbar.make(b.root, if (ok) R.string.comunidade_removido else R.string.comunidade_falhou, Snackbar.LENGTH_LONG)
+                        .setAnchorView(b.buttonAdicionar).show()
+                }
+            }
+            .show()
+    }
+
+    /** Nos Amigos, manter premido (ou a ação de acessibilidade) remove o amigo. */
+    private fun allowRemove(view: View, row: RankRow, scope: RankScope) {
+        if (scope != RankScope.AMIGOS || row.isMe || row.id == null) return
+        view.setOnLongClickListener { confirmRemove(row); true }
+        ViewCompat.replaceAccessibilityAction(
+            view,
+            AccessibilityActionCompat.ACTION_LONG_CLICK,
+            getString(R.string.comunidade_remover),
+        ) { _, _ -> confirmRemove(row); true }
     }
 
     private fun render(state: ComunidadeUiState) {
         val buttonId = if (state.scope == RankScope.GLOBAL) R.id.button_global else R.id.button_amigos
         if (binding.toggleScope.checkedButtonId != buttonId) binding.toggleScope.check(buttonId)
+        binding.cardAmigos.isVisible = state.scope == RankScope.AMIGOS
 
         binding.faixa.root.isVisible = state.notice != null
         state.notice?.let {
@@ -132,10 +214,10 @@ class ComunidadeFragment : Fragment() {
         // Pódio visual: 2.º, 1.º, 3.º.
         // Sempre três colunas, para o pódio ficar centrado mesmo com uma ou duas pessoas.
         listOf(1, 0, 2).forEach { i ->
-            state.podium.getOrNull(i)?.let(::addPodium)
+            state.podium.getOrNull(i)?.let { addPodium(it, state.scope) }
                 ?: binding.podio.addView(View(requireContext()), LinearLayout.LayoutParams(0, 0, 1f))
         }
-        state.rest.forEachIndexed { i, row -> addRow(row, leader, i) }
+        state.rest.forEachIndexed { i, row -> addRow(row, leader, i, state.scope) }
     }
 
     private fun nameOf(row: RankRow) = if (row.isMe) getString(R.string.comunidade_tu) else row.name
@@ -150,7 +232,7 @@ class ComunidadeFragment : Fragment() {
 
     private fun avatarName(row: RankRow) = if (row.isMe) myName else row.name
 
-    private fun addPodium(row: RankRow) {
+    private fun addPodium(row: RankRow, scope: RankScope) {
         val item = ItemComunidadePodioBinding.inflate(layoutInflater, binding.podio, true)
         val density = resources.displayMetrics.density
         item.avatar.show(avatarName(row), photoOf(row))
@@ -172,6 +254,7 @@ class ComunidadeFragment : Fragment() {
         if (row.isMe) item.textNome.setTypeface(item.textNome.typeface, Typeface.BOLD)
         item.root.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         item.root.contentDescription = description(row)
+        allowRemove(item.root, row, scope)
 
         // O degrau sobe a partir do chão e o avatar aparece por cima; o 1.º lugar primeiro.
         val delay = when (row.position) { 1 -> 0L; 2 -> 120L; else -> 220L }
@@ -185,7 +268,7 @@ class ComunidadeFragment : Fragment() {
             .setInterpolator(OvershootInterpolator()).start()
     }
 
-    private fun addRow(row: RankRow, leader: Double, index: Int) {
+    private fun addRow(row: RankRow, leader: Double, index: Int, scope: RankScope) {
         val item = ItemComunidadeLinhaBinding.inflate(layoutInflater, binding.lista, true)
         item.textPosicao.text = row.position.toString()
         item.avatar.show(avatarName(row), photoOf(row))
@@ -194,6 +277,7 @@ class ComunidadeFragment : Fragment() {
         if (row.isMe) item.root.setBackgroundResource(R.drawable.comunidade_linha_eu)
         item.root.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         item.root.contentDescription = description(row)
+        allowRemove(item.root, row, scope)
 
         val percent = if (leader > 0) (row.co2Kg / leader * 100).toInt().coerceIn(0, 100) else 0
         item.root.alpha = 0f
