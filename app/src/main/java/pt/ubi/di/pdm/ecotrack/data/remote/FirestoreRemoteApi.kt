@@ -26,7 +26,7 @@ import java.util.Date
  * - `users/{uid}/actions/{actionId}`: um documento por ação, com os campos de [RemoteAction]
  *   (`type` e `source` guardados como nome do enum, `version` como número).
  * - `users/{uid}/ops/{opId}`: uma marca por operação de escrita ACEITE (idempotência): `version`
- *   resultante, `at` (timestamp do servidor) e `expireAt` (30 dias depois, para uma política TTL).
+ *   resultante, `at` (timestamp do servidor) e `expireAt` (30 dias depois; apagada pela app em [listActions]).
  *
  * Escritas (create/update/delete), cada uma numa única `runTransaction`:
  * 1. Validação com as mesmas regras do servidor simulado ([ServerRules]) ANTES de qualquer pedido:
@@ -84,6 +84,28 @@ class FirestoreRemoteApi(
         // Source.SERVER: offline tem de falhar, não devolver cache como se fosse o servidor.
         val snap = actions.get(Source.SERVER).await()
         RemoteResult.Success(snap.documents.mapNotNull { actionFromMap(it.data) })
+    }.also { if (it is RemoteResult.Success) pruneExpiredOps() }
+
+    /**
+     * Apaga as marcas `ops` cujo `expireAt` já passou (no máximo [MAX_BATCH] por sincronização).
+     * Substitui a política TTL, que exige faturação ativa no projeto. É só arrumação: qualquer
+     * falha é ignorada para não estragar a sincronização, e o que ficar sai na próxima.
+     */
+    private suspend fun pruneExpiredOps() {
+        try {
+            withTimeoutOrNull(TIMEOUT_MS) {
+                val old = ops.whereLessThan("expireAt", Timestamp.now()).limit(MAX_BATCH.toLong())
+                    .get(Source.SERVER).await().documents
+                if (old.isEmpty()) return@withTimeoutOrNull
+                val batch = db.batch()
+                old.forEach { batch.delete(it.reference) }
+                batch.commit().await()
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // ignorado de propósito: ver KDoc
+        }
     }
 
     /**
@@ -119,9 +141,7 @@ class FirestoreRemoteApi(
                 decide(current).also { d ->
                     if (d is Decision.Apply) {
                         if (d.saved != null) tx.set(ref, d.saved.toMap()) else tx.delete(ref)
-                        // shortcut: sem uma política TTL em `expireAt` (configurada na consola do Firestore,
-                        // não por código) estas marcas acumulam-se, uma por escrita aceite; configurar a
-                        // política antes de haver volume.
+                        // Apagadas por pruneExpiredOps() depois de `expireAt` (sem política TTL: exige faturação).
                         tx.set(
                             opRef,
                             mapOf(
