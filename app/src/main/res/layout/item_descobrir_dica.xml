@@ -16,11 +16,15 @@
         android:orientation="horizontal"
         android:padding="12dp">
 
-        <View
+        <ImageView
+            android:id="@+id/icone"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@drawable/rede_quadrado"
-            android:importantForAccessibility="no" />
+            android:importantForAccessibility="no"
+            android:padding="12dp"
+            android:src="@drawable/descobrir_ic_folha"
+            app:tint="?attr/colorOnPrimaryContainer" />
 
         <LinearLayout
             android:layout_width="0dp"

@@ -1,6 +1,7 @@
 package pt.ubi.di.pdm.ecotrack.ui
 
 import android.content.Context
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import pt.ubi.di.pdm.ecotrack.R
 import pt.ubi.di.pdm.ecotrack.domain.ActionType
@@ -47,6 +48,27 @@ fun ActionType.labelRes(): Int = when (this) {
     ActionType.DUCHE_CURTO -> R.string.action_duche_curto
     ActionType.RECICLAGEM_VIDRO -> R.string.action_reciclagem_vidro
     ActionType.LUZES_DESLIGADAS -> R.string.action_luzes_desligadas
+}
+
+@DrawableRes
+fun Category.iconRes(): Int = when (this) {
+    Category.TRANSPORTE -> R.drawable.descobrir_ic_autocarro
+    Category.ALIMENTACAO -> R.drawable.descobrir_ic_refeicao
+    Category.AGUA -> R.drawable.descobrir_ic_agua
+    Category.RECICLAGEM -> R.drawable.acao_ic_reciclar
+    Category.ENERGIA -> R.drawable.descobrir_ic_lampada
+}
+
+@DrawableRes
+fun ActionType.iconRes(): Int = when (this) {
+    ActionType.CAMINHAR -> R.drawable.acao_ic_caminhar
+    ActionType.BICICLETA -> R.drawable.acao_ic_bicicleta
+    ActionType.TRANSPORTE_PUBLICO -> R.drawable.descobrir_ic_autocarro
+    ActionType.BOLEIA_PARTILHADA -> R.drawable.acao_ic_carro
+    ActionType.PRATO_VEGETARIANO -> R.drawable.descobrir_ic_folha
+    ActionType.DUCHE_CURTO -> R.drawable.descobrir_ic_agua
+    ActionType.RECICLAGEM_VIDRO -> R.drawable.acao_ic_reciclar
+    ActionType.LUZES_DESLIGADAS -> R.drawable.descobrir_ic_lampada
 }
 
 /** Título numa lista: "Caminhada 5 km", "Duche de 5 min", "Prato vegetariano ×2". */

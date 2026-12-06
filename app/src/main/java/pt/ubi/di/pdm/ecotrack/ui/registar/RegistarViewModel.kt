@@ -60,6 +60,13 @@ data class RegistarUiState(
 internal fun parseQuantity(text: String): Double? =
     text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() }
 
+/** Atalhos de valor mostrados por baixo do campo, por unidade. */
+fun quickValues(unit: QuantityUnit): List<Double> = when (unit) {
+    QuantityUnit.KM -> listOf(1.0, 2.0, 5.0, 10.0, 20.0)
+    QuantityUnit.VEZES -> listOf(1.0, 2.0, 3.0, 5.0)
+    QuantityUnit.HORAS -> listOf(1.0, 2.0, 4.0, 8.0)
+}
+
 private fun defaultQuantityText(unit: QuantityUnit) = if (unit == QuantityUnit.KM) "5" else "1"
 
 private fun Double.toInputText(): String =
@@ -111,6 +118,14 @@ class RegistarViewModel(
     }
 
     fun setQuantity(text: String) = _state.update { it.copy(quantityText = text) }
+
+    /** Botões − / +: soma [delta] ao valor atual (vazio ou inválido conta como 0), entre 0 e o máximo. */
+    fun step(delta: Int) = _state.update {
+        val next = ((parseQuantity(it.quantityText) ?: 0.0) + delta).coerceIn(0.0, Impact.MAX_QUANTITY)
+        it.copy(quantityText = (Math.round(next * 10) / 10.0).toInputText())
+    }
+
+    fun setQuantity(value: Double) = setQuantity(value.toInputText())
 
     fun save() {
         val s = _state.value

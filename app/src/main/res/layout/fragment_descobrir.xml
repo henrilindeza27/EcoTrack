@@ -20,12 +20,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
             android:orientation="vertical"
             android:paddingBottom="16dp">
-
-            <include
-                android:id="@+id/demo"
-                layout="@layout/item_descobrir_demo" />
 
             <include
                 android:id="@+id/faixa"
@@ -58,14 +55,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="@string/descobrir_chip_dicas" />
+                    android:text="@string/descobrir_chip_dicas"
+                    app:chipIcon="@drawable/descobrir_ic_folha"
+                    app:chipIconTint="?attr/colorPrimary"
+                    app:chipIconVisible="true" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chip_ar"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/descobrir_chip_ar" />
+                    android:text="@string/descobrir_chip_ar"
+                    app:chipIcon="@drawable/descobrir_ic_ar"
+                    app:chipIconTint="?attr/colorPrimary"
+                    app:chipIconVisible="true" />
             </com.google.android.material.chip.ChipGroup>
 
             <com.google.android.material.card.MaterialCardView
@@ -86,6 +89,17 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/icone_ar"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/rede_quadrado"
+                        android:importantForAccessibility="no"
+                        android:padding="12dp"
+                        android:src="@drawable/descobrir_ic_ar"
+                        app:tint="?attr/colorOnPrimaryContainer" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -110,7 +124,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/descobrir_ar_exemplo"
+                            android:text="@string/descobrir_ar_fonte"
                             android:textAppearance="?attr/textAppearanceBodySmall"
                             android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>

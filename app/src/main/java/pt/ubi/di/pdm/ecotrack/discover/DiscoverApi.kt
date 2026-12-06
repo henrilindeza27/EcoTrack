@@ -12,14 +12,13 @@ data class AirQuality(val level: AirLevel, val index: Int)
 
 data class DiscoverData(val tips: List<Tip>, val air: AirQuality)
 
-/** Fonte remota de dicas e qualidade do ar. Ainda não existe fornecedor: só há [FakeDiscoverApi]. */
+/** Fonte de dicas e qualidade do ar: [OpenMeteoDiscoverApi] na app, [FakeDiscoverApi] nos testes. */
 interface DiscoverApi {
     suspend fun fetch(): FetchResult<DiscoverData>
 }
 
 /**
- * SIMULAÇÃO: devolve sempre o mesmo conteúdo inventado (incluindo o índice do ar, que NÃO é uma
- * medição). O ecrã marca-o como dados de demonstração.
+ * SIMULAÇÃO para os testes: devolve sempre o mesmo conteúdo (o índice do ar NÃO é uma medição).
  * `isReachable` deixa a app ligar isto ao estado da rede, para o simulado também falhar sem ligação.
  */
 class FakeDiscoverApi(
@@ -47,18 +46,21 @@ class FakeDiscoverApi(
 
     companion object {
         val DEMO = DiscoverData(
-            tips = listOf(
-                Tip("Tomada em standby", "Desliga os aparelhos e poupa até 10% de energia."),
-                Tip("Garrafa reutilizável", "Evita centenas de plásticos por ano."),
-                Tip("Duche mais curto", "Menos alguns minutos de duche poupam muitos litros de água."),
-                Tip("Transporte público", "Uma viagem de autocarro emite menos CO2 por pessoa do que de carro."),
-                Tip("Refeição vegetariana", "Um dia por semana sem carne reduz a tua pegada alimentar."),
-                Tip("Lâmpadas LED", "Gastam muito menos energia do que as lâmpadas incandescentes."),
-            ),
+            tips = TIPS,
             air = AirQuality(AirLevel.BOA, 32),
         )
     }
 }
+
+/** Dicas fixas: fazem parte da app, não vêm de nenhum servidor. */
+val TIPS = listOf(
+    Tip("Tomada em standby", "Desliga os aparelhos e poupa até 10% de energia."),
+    Tip("Garrafa reutilizável", "Evita centenas de plásticos por ano."),
+    Tip("Duche mais curto", "Menos alguns minutos de duche poupam muitos litros de água."),
+    Tip("Transporte público", "Uma viagem de autocarro emite menos CO2 por pessoa do que de carro."),
+    Tip("Refeição vegetariana", "Um dia por semana sem carne reduz a tua pegada alimentar."),
+    Tip("Lâmpadas LED", "Gastam muito menos energia do que as lâmpadas incandescentes."),
+)
 
 fun DiscoverData.toJson(): JSONObject = JSONObject()
     .put("tips", JSONArray().also { a -> tips.forEach { a.put(JSONObject().put("title", it.title).put("text", it.text)) } })

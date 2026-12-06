@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Degrau do pódio: cantos de cima redondos; a cor muda por lugar (ver ComunidadeFragment). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/colorPrimaryContainer" />
+    <corners android:topLeftRadius="16dp" android:topRightRadius="16dp" />
+</shape>

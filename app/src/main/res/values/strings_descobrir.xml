@@ -4,8 +4,7 @@
 
     <!-- Partilhado com a Comunidade -->
     <string name="descobrir_demo_titulo">Dados de demonstração</string>
-    <string name="descobrir_demo_texto_cloud">As dicas e a qualidade do ar ainda não vêm do servidor.</string>
-    <string name="descobrir_demo_texto">As dicas, a qualidade do ar e o ranking ainda não vêm do servidor.</string>
+    <string name="descobrir_demo_texto">O ranking é inventado: a app não está ligada ao Firebase.</string>
     <string name="descobrir_tentar">Tentar</string>
     <string name="descobrir_faixa_sem_resposta">Sem resposta do servidor</string>
     <string name="descobrir_faixa_sem_ligacao">Sem ligação</string>
@@ -18,8 +17,8 @@
     <string name="descobrir_ar_boa">Boa</string>
     <string name="descobrir_ar_moderada">Moderada</string>
     <string name="descobrir_ar_ma">Má</string>
-    <string name="descobrir_ar_exemplo">Valor de exemplo</string>
-    <string name="descobrir_ar_explicacao">Quanto mais baixo o índice, melhor a qualidade do ar. Este valor é apenas um exemplo e não corresponde à tua zona.</string>
+    <string name="descobrir_ar_fonte">Dados: Open-Meteo</string>
+    <string name="descobrir_ar_explicacao">Índice europeu de qualidade do ar: quanto mais baixo, melhor. Usa a última localização conhecida do telemóvel ou, sem ela, a Covilhã.</string>
     <string name="descobrir_dicas_titulo">Dicas ecológicas</string>
 
     <string name="descobrir_vazio_titulo">Ainda não há dicas neste dispositivo</string>

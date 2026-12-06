@@ -23,8 +23,8 @@ import pt.ubi.di.pdm.ecotrack.discover.notice
 import pt.ubi.di.pdm.ecotrack.discover.screenMode
 import java.time.ZoneId
 
-/** `isMe`: o nome a mostrar ("Tu") é texto da UI. */
-data class RankRow(val position: Int, val name: String, val co2Kg: Double, val isMe: Boolean)
+/** `isMe`: o nome a mostrar ("Tu") e a foto vêm da UI. `photo`: base64 de outra pessoa, ou null. */
+data class RankRow(val position: Int, val name: String, val co2Kg: Double, val isMe: Boolean, val photo: String? = null)
 
 enum class RankChip { SYNCED, CACHED, OFFLINE, REFRESHING }
 
@@ -75,7 +75,7 @@ class ComunidadeViewModel(
     private fun build(sc: RankScope, cache: CacheState<List<RankEntry>>, myCo2: Double, online: Boolean): ComunidadeUiState {
         val mode = screenMode(cache)
         // O utilizador entra uma só vez; em empate fica depois das outras pessoas.
-        val ranked = (cache.data.orEmpty().map { RankRow(0, it.name, it.co2Kg, false) } + RankRow(0, "", myCo2, true))
+        val ranked = (cache.data.orEmpty().map { RankRow(0, it.name, it.co2Kg, false, it.photo) } + RankRow(0, "", myCo2, true))
             .sortedWith(compareByDescending<RankRow> { it.co2Kg }.thenBy { it.isMe })
             .mapIndexed { i, row -> row.copy(position = i + 1) }
         val rows = if (mode == ScreenMode.CONTENT) ranked else emptyList()

@@ -9,6 +9,7 @@ import pt.ubi.di.pdm.ecotrack.databinding.ItemInicioAcaoBinding
 import pt.ubi.di.pdm.ecotrack.databinding.ItemInicioNivelBinding
 import pt.ubi.di.pdm.ecotrack.domain.Impact
 import pt.ubi.di.pdm.ecotrack.ui.actionTitle
+import pt.ubi.di.pdm.ecotrack.ui.iconRes
 import pt.ubi.di.pdm.ecotrack.ui.historico.RelativeDay
 import pt.ubi.di.pdm.ecotrack.ui.historico.dayLabel
 import pt.ubi.di.pdm.ecotrack.ui.impactLabel
@@ -53,6 +54,7 @@ fun bindRecent(container: ViewGroup, items: List<RecentAction>, onOpen: (String)
     val inflater = LayoutInflater.from(ctx)
     items.forEach { a ->
         val row = ItemInicioAcaoBinding.inflate(inflater, container, false)
+        row.icon.setImageResource(a.type.iconRes())
         row.textTitle.text = actionTitle(ctx, a.type, a.quantity)
         row.textSubtitle.text = relativeLabel(ctx, a.time)
         row.textImpact.text = impactLabel(ctx, a.co2Kg, a.waterL)

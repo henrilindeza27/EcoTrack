@@ -18,4 +18,9 @@
     <color name="eco_on_surface_variant">#4C6052</color>
     <color name="eco_outline">#6F8A78</color>
     <color name="eco_outline_variant">#C9D9CC</color>
+
+    <!-- Medalhas do pódio (iguais nos dois modos). -->
+    <color name="medalha_ouro">#E0A800</color>
+    <color name="medalha_prata">#9AA3AB</color>
+    <color name="medalha_bronze">#B8692E</color>
 </resources>

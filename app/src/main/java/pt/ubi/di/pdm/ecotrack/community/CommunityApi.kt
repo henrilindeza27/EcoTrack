@@ -12,6 +12,7 @@ import pt.ubi.di.pdm.ecotrack.discover.CachedStore
 import pt.ubi.di.pdm.ecotrack.discover.FetchResult
 import pt.ubi.di.pdm.ecotrack.discover.isOnlineNow
 import pt.ubi.di.pdm.ecotrack.data.local.ActionEntity
+import pt.ubi.di.pdm.ecotrack.profile.profilePhotos
 import java.io.File
 import java.time.DayOfWeek
 import java.time.Instant
@@ -21,8 +22,11 @@ import java.time.temporal.TemporalAdjusters
 
 enum class RankScope { AMIGOS, GLOBAL }
 
-/** Outra pessoa no ranking semanal (CO2 evitado esta semana, em kg). O utilizador não vem daqui. */
-data class RankEntry(val name: String, val co2Kg: Double)
+/**
+ * Outra pessoa no ranking semanal (CO2 evitado esta semana, em kg). O utilizador não vem daqui.
+ * `photo`: JPEG pequeno em base64, ou null se a pessoa não escolheu foto.
+ */
+data class RankEntry(val name: String, val co2Kg: Double, val photo: String? = null)
 
 /** Fonte remota do ranking semanal: [FirestoreCommunityApi] com cloud, [FakeCommunityApi] em demonstração. */
 interface CommunityApi {
@@ -68,11 +72,11 @@ class FakeCommunityApi(
 
 private fun List<RankEntry>.toJson() = JSONObject().put(
     "entries",
-    JSONArray().also { a -> forEach { a.put(JSONObject().put("name", it.name).put("co2Kg", it.co2Kg)) } },
+    JSONArray().also { a -> forEach { a.put(JSONObject().put("name", it.name).put("co2Kg", it.co2Kg).put("photo", it.photo)) } },
 )
 
 private fun rankingFromJson(o: JSONObject): List<RankEntry> = o.getJSONArray("entries").let { a ->
-    (0 until a.length()).map { a.getJSONObject(it).let { e -> RankEntry(e.getString("name"), e.getDouble("co2Kg")) } }
+    (0 until a.length()).map { a.getJSONObject(it).let { e -> RankEntry(e.getString("name"), e.getDouble("co2Kg"), e.optString("photo").ifEmpty { null }) } }
 }
 
 /** Cache local do ranking, um ficheiro por conta e por âmbito. */
@@ -100,6 +104,7 @@ val AppContainer.communityRepository: CommunityRepository
                 db = firestore,
                 session = { authRepository.session.value },
                 actions = { actionRepository.observeActions().first() },
+                photo = { profilePhotos.base64(it) },
             )
         } else {
             FakeCommunityApi(delayMs = 600, isReachable = { ctx.isOnlineNow() })

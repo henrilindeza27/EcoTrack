@@ -17,6 +17,7 @@
 
     <string name="unit_km">km</string>
     <string name="unit_vezes">vezes</string>
+    <string name="unit_vez">vez</string>
     <string name="unit_horas">h</string>
 
     <string name="action_caminhar">Caminhar</string>

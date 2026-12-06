@@ -16,4 +16,16 @@
     <string name="registar_guardar">Guardar ação</string>
     <string name="registar_erro_zero">Indica um valor maior que zero</string>
     <string name="registar_erro_alto">Valor demasiado alto</string>
+    <string name="registar_passo_categoria">1 · Categoria</string>
+    <string name="registar_passo_acao">2 · O que fizeste?</string>
+    <string name="registar_passo_quanto">3 · Quanto?</string>
+    <string name="registar_por_km">%1$s kg CO2 por km</string>
+    <string name="registar_por_vez">%1$s kg CO2 por vez</string>
+    <string name="registar_por_hora">%1$s kg CO2 por hora</string>
+    <string name="registar_agua_por_vez">%1$s L de água por vez</string>
+    <string name="registar_menos">Diminuir</string>
+    <string name="registar_mais">Aumentar</string>
+    <string name="registar_categoria_desc">Categoria %1$s</string>
+    <string name="registar_selecionado">selecionado</string>
+    <string name="registar_sugestao">%1$s %2$s</string>
 </resources>

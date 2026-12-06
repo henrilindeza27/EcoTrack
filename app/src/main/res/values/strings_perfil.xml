@@ -1,6 +1,11 @@
 <resources>
     <!-- 08 Perfil -->
     <string name="perfil_title">Perfil</string>
+    <string name="perfil_foto_alterar">Alterar foto de perfil</string>
+    <string name="perfil_foto_escolher">Escolher foto</string>
+    <string name="perfil_foto_remover">Remover foto</string>
+    <string name="perfil_foto_nota">A tua foto aparece no ranking da comunidade.</string>
+    <string name="perfil_foto_erro">Não foi possível usar esta imagem.</string>
     <string name="perfil_nivel">Nível %1$d · %2$d XP</string>
     <string name="perfil_lembrete_diario">Lembrete diário</string>
     <string name="perfil_hora">Hora do lembrete</string>

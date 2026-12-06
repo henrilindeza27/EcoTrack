@@ -23,16 +23,32 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:id="@+id/text_initial"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
+            <FrameLayout
+                android:id="@+id/avatar_frame"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:background="@drawable/bg_circle_container"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:textColor="?attr/colorOnPrimaryContainer" />
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/perfil_foto_alterar"
+                android:focusable="true">
+
+                <include
+                    android:id="@+id/avatar"
+                    layout="@layout/view_avatar"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp" />
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/comunidade_medalha"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:importantForAccessibility="no"
+                    android:padding="6dp"
+                    android:src="@drawable/perfil_ic_camera"
+                    app:tint="?attr/colorOnPrimary" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/text_name"

@@ -13,7 +13,8 @@ import java.time.ZoneId
 
 /**
  * Ranking semanal no Firestore. Um documento por conta em `leaderboard/{uid}`:
- * `name`, `co2Kg` (desta semana), `week` ([weekId]) e `updatedAt` (timestamp do servidor).
+ * `name`, `co2Kg` (desta semana), `week` ([weekId]), `updatedAt` (timestamp do servidor) e,
+ * se a conta tiver foto, `photo` (JPEG ~128 px em base64; sem Firebase Storage, que é pago).
  * Ver as regras em `firestore.rules` (todos os autenticados leem; cada um só escreve o seu).
  *
  * GLOBAL: publica primeiro o valor desta conta (melhor esforço: se falhar, o ranking lê-se na mesma),
@@ -27,6 +28,7 @@ class FirestoreCommunityApi(
     private val db: FirebaseFirestore,
     private val session: () -> Session?,
     private val actions: suspend () -> List<ActionEntity>,
+    private val photo: (userId: String) -> String? = { null },
     private val clock: () -> Long = System::currentTimeMillis,
     private val zone: ZoneId = ZoneId.systemDefault(),
 ) : CommunityApi {
@@ -52,14 +54,15 @@ class FirestoreCommunityApi(
 
     private suspend fun publish(me: Session, week: String, co2Kg: Double) {
         try {
-            db.collection(COLLECTION).document(me.userId).set(
-                mapOf(
-                    "name" to me.name.trim().take(MAX_NAME).ifEmpty { "?" },
-                    "co2Kg" to co2Kg.coerceIn(0.0, MAX_CO2),
-                    "week" to week,
-                    "updatedAt" to FieldValue.serverTimestamp(),
-                ),
-            ).await()
+            // set sem merge: sem foto local, o campo `photo` sai da entrada (remover a foto funciona igual).
+            val entry = mutableMapOf<String, Any>(
+                "name" to me.name.trim().take(MAX_NAME).ifEmpty { "?" },
+                "co2Kg" to co2Kg.coerceIn(0.0, MAX_CO2),
+                "week" to week,
+                "updatedAt" to FieldValue.serverTimestamp(),
+            )
+            photo(me.userId)?.takeIf { it.length <= MAX_PHOTO }?.let { entry["photo"] = it }
+            db.collection(COLLECTION).document(me.userId).set(entry).await()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -72,6 +75,7 @@ class FirestoreCommunityApi(
         const val TOP = 50
         const val MAX_NAME = 40
         const val MAX_CO2 = 10_000.0
+        const val MAX_PHOTO = 40_000
         private const val TIMEOUT_MS = 20_000L
 
         /** Apaga a entrada desta conta (ao eliminar a conta). Lança exceção se falhar. */
@@ -88,7 +92,7 @@ internal fun rankingFrom(docs: List<Pair<String, Map<String, Any?>?>>, myUid: St
         .mapNotNull { (_, m) ->
             val name = m?.get("name") as? String ?: return@mapNotNull null
             val co2 = (m["co2Kg"] as? Number)?.toDouble() ?: return@mapNotNull null
-            RankEntry(name, co2)
+            RankEntry(name, co2, (m["photo"] as? String)?.takeIf { it.isNotEmpty() })
         }
         .sortedByDescending { it.co2Kg }
         .take(FirestoreCommunityApi.TOP)

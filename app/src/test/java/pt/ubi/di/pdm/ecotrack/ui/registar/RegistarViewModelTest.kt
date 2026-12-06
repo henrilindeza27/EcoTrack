@@ -72,6 +72,21 @@ class RegistarViewModelTest {
         assertTrue(repo.created.isEmpty())
     }
 
+    @Test fun stepperAddsAndClamps() {
+        val v = vm()
+        v.setQuantity("2,5")
+        v.step(1)
+        assertEquals("3,5", v.state.value.quantityText)
+        v.setQuantity("")
+        v.step(-1)
+        assertEquals("sem valor conta como 0 e não fica negativo", "0", v.state.value.quantityText)
+        v.setQuantity("1000")
+        v.step(1)
+        assertEquals("1000", v.state.value.quantityText)
+        v.setQuantity(10.0)
+        assertEquals("10", v.state.value.quantityText)
+    }
+
     @Test fun changingCategoryChangesTypesAndUnit() {
         val vm = vm()
         vm.setQuantity("7")

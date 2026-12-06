@@ -1,9 +1,13 @@
 package pt.ubi.di.pdm.ecotrack.ui.perfil
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -13,9 +17,16 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import pt.ubi.di.pdm.ecotrack.R
 import pt.ubi.di.pdm.ecotrack.appContainer
+import pt.ubi.di.pdm.ecotrack.community.RankScope
+import pt.ubi.di.pdm.ecotrack.community.communityRepository
+import pt.ubi.di.pdm.ecotrack.profile.ProfilePhotoStore
+import pt.ubi.di.pdm.ecotrack.profile.profilePhotos
+import pt.ubi.di.pdm.ecotrack.ui.show
 import pt.ubi.di.pdm.ecotrack.databinding.FragmentPerfilBinding
 import pt.ubi.di.pdm.ecotrack.settings.Settings
 import pt.ubi.di.pdm.ecotrack.settings.settings
@@ -61,6 +72,7 @@ class PerfilFragment : Fragment() {
         binding.switchNotifications.setOnCheckedChangeListener { _, on ->
             if (on != current?.settings?.notificationsEnabled) viewModel.setNotifications(on)
         }
+        binding.avatarFrame.setOnClickListener { choosePhoto() }
         binding.rowHour.setOnClickListener { nav.navigate(R.id.lembretesFragment) }
         binding.rowSecurity.setOnClickListener { nav.navigate(R.id.segurancaFragment) }
         binding.rowGoal.setOnClickListener { chooseGoal() }
@@ -83,7 +95,7 @@ class PerfilFragment : Fragment() {
     private fun render(state: PerfilUiState) {
         current = state
         val s = state.settings
-        binding.textInitial.text = state.name.trim().take(1).uppercase()
+        binding.avatar.show(state.name, userId?.let { appContainer.profilePhotos.bitmap(it) })
         binding.textName.text = state.name
         binding.textLevel.text = getString(R.string.perfil_nivel, state.level, state.xpInLevel)
         binding.switchDaily.isChecked = s.dailyReminder
@@ -115,6 +127,53 @@ class PerfilFragment : Fragment() {
             RelativeDay.YESTERDAY -> getString(R.string.perfil_sync_ultima_ontem, time)
             RelativeDay.OTHER -> getString(R.string.perfil_sync_ultima_outro, dayLabel(requireContext(), date, rel), time)
         }
+    }
+
+    private val userId get() = appContainer.authRepository.session.value?.userId
+
+    /** Seletor de fotos do sistema: não precisa de permissões e só dá acesso à imagem escolhida. */
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) savePhoto(uri)
+    }
+
+    private fun choosePhoto() {
+        val id = userId ?: return
+        val hasPhoto = appContainer.profilePhotos.jpeg(id) != null
+        val options = listOfNotNull(R.string.perfil_foto_escolher, R.string.perfil_foto_remover.takeIf { hasPhoto })
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.perfil_foto_alterar)
+            .setItems(options.map { getString(it) }.toTypedArray()) { _, which ->
+                if (options[which] == R.string.perfil_foto_escolher) {
+                    pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                } else {
+                    appContainer.profilePhotos.clear(id)
+                    afterPhotoChange(id)
+                }
+            }
+            .show()
+    }
+
+    private fun savePhoto(uri: Uri) {
+        val id = userId ?: return
+        val app = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching { appContainer.profilePhotos.save(id, ProfilePhotoStore.compress(ProfilePhotoStore.decode(app, uri))) }.isSuccess
+            }
+            if (ok) {
+                afterPhotoChange(id)
+                Toast.makeText(app, R.string.perfil_foto_nota, Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(app, R.string.perfil_foto_erro, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    /** Atualiza o avatar e publica já no ranking (a entrada leva a foto nova ou fica sem ela). */
+    private fun afterPhotoChange(id: String) {
+        current?.let(::render)
+        val store = appContainer.communityRepository.forUser(id, RankScope.GLOBAL)
+        lifecycleScope.launch { store.refresh() }
     }
 
     private fun chooseGoal() {

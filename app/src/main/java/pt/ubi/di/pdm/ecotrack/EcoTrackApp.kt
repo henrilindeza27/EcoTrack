@@ -17,6 +17,7 @@ import pt.ubi.di.pdm.ecotrack.auth.AuthRepository
 import pt.ubi.di.pdm.ecotrack.auth.FakeAuthRepository
 import pt.ubi.di.pdm.ecotrack.auth.FirebaseAuthRepository
 import pt.ubi.di.pdm.ecotrack.community.FirestoreCommunityApi
+import pt.ubi.di.pdm.ecotrack.profile.profilePhotos
 import pt.ubi.di.pdm.ecotrack.data.remote.FirestoreRemoteApi
 import pt.ubi.di.pdm.ecotrack.data.ActionRepository
 import pt.ubi.di.pdm.ecotrack.data.OfflineActionRepository
@@ -72,6 +73,7 @@ class AppContainer(val context: Context) {
                 onSignedOut = onSignedOut,
                 deleteCloudData = {
                     FirestoreCommunityApi.deleteEntry(firestore, it)
+                    profilePhotos.clear(it)
                     FirestoreRemoteApi(firestore, it).deleteAllData()
                 },
             )
@@ -81,7 +83,10 @@ class AppContainer(val context: Context) {
                 prefs = context.getSharedPreferences("auth", Context.MODE_PRIVATE),
                 onSignedIn = onSignedIn,
                 onSignedOut = onSignedOut,
-                onAccountDeleted = { fakeServerFile(it).delete() },
+                onAccountDeleted = {
+                    fakeServerFile(it).delete()
+                    profilePhotos.clear(it)
+                },
             )
         }
     }

@@ -12,6 +12,7 @@ import pt.ubi.di.pdm.ecotrack.databinding.ItemHistoricoHeaderBinding
 import pt.ubi.di.pdm.ecotrack.databinding.ItemHistoricoRowBinding
 import pt.ubi.di.pdm.ecotrack.domain.SyncState
 import pt.ubi.di.pdm.ecotrack.ui.actionTitle
+import pt.ubi.di.pdm.ecotrack.ui.iconRes
 import pt.ubi.di.pdm.ecotrack.ui.impactLabel
 
 class HistoricoAdapter(
@@ -37,6 +38,7 @@ class HistoricoAdapter(
                 (holder as HeaderHolder).binding.textHeader.text = dayLabel(context, item.date, item.relative)
             is HistoricoItem.Row -> with((holder as RowHolder).binding) {
                 val time = timeLabel(item.time)
+                icon.setImageResource(item.type.iconRes())
                 textTitle.text = actionTitle(context, item.type, item.quantity)
                 textImpact.text = impactLabel(context, item.co2Kg, item.waterL)
                 textSubtitle.text = when (item.syncState) {

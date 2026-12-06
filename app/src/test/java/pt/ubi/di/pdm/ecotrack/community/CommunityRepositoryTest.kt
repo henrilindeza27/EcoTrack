@@ -3,6 +3,7 @@ package pt.ubi.di.pdm.ecotrack.community
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import pt.ubi.di.pdm.ecotrack.discover.FetchResult
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -28,6 +29,17 @@ class CommunityRepositoryTest {
         reborn.forUser("u1", RankScope.GLOBAL).refresh()
         assertEquals("sem ligação: não mexe na cache de Amigos", FakeCommunityApi.AMIGOS,
             reborn.forUser("u1", RankScope.AMIGOS).state.value.data)
+    }
+
+    @Test fun photosSurviveTheCache() = runTest {
+        val withPhotos = listOf(RankEntry("Ana", 1.0, "xyz"), RankEntry("Rui", 2.0))
+        val online = object : CommunityApi {
+            override suspend fun weeklyRanking(scope: RankScope) = FetchResult.Success(withPhotos)
+        }
+        repo(online).forUser("u1", RankScope.GLOBAL).refresh()
+
+        val reborn = repo(FakeCommunityApi().apply { offline = true })
+        assertEquals(withPhotos, reborn.forUser("u1", RankScope.GLOBAL).state.value.data)
     }
 
     @Test fun cacheOfOneAccountIsNotShownToAnother() = runTest {
