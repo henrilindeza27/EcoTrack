@@ -1,0 +1,21 @@
+<resources>
+    <string name="sync_banner_auth_title">Sessão expirada</string>
+    <string name="sync_banner_auth_subtitle">Inicia sessão para sincronizar. As tuas ações continuam guardadas neste dispositivo.</string>
+    <string name="sync_banner_attention_title">Requer atenção</string>
+    <string name="sync_banner_offline_title">Sem ligação</string>
+    <string name="sync_banner_server_title">Servidor indisponível</string>
+    <string name="sync_banner_syncing_title">A sincronizar…</string>
+
+    <plurals name="sync_banner_attention_subtitle">
+        <item quantity="one">%d ação precisa de revisão</item>
+        <item quantity="other">%d ações precisam de revisão</item>
+    </plurals>
+    <plurals name="sync_banner_pending_subtitle">
+        <item quantity="one">%d ação por sincronizar</item>
+        <item quantity="other">%d ações por sincronizar</item>
+    </plurals>
+    <plurals name="sync_banner_server_subtitle">
+        <item quantity="one">%d ação por sincronizar. Nova tentativa automática.</item>
+        <item quantity="other">%d ações por sincronizar. Nova tentativa automática.</item>
+    </plurals>
+</resources>

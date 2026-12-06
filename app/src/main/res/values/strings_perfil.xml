@@ -1,0 +1,93 @@
+<resources>
+    <!-- 08 Perfil -->
+    <string name="perfil_title">Perfil</string>
+    <string name="perfil_nivel">Nível %1$d · %2$d XP</string>
+    <string name="perfil_lembrete_diario">Lembrete diário</string>
+    <string name="perfil_hora">Hora do lembrete</string>
+    <string name="perfil_hora_valor">%1$02d:%2$02d</string>
+    <string name="perfil_meta">Meta semanal</string>
+    <plurals name="perfil_meta_valor">
+        <item quantity="one">%d ação</item>
+        <item quantity="other">%d ações</item>
+    </plurals>
+    <string name="perfil_notificacoes">Notificações</string>
+    <string name="perfil_seguranca">Segurança e privacidade</string>
+    <string name="perfil_sync">Sincronização</string>
+    <string name="perfil_sync_ok">Tudo sincronizado</string>
+    <string name="perfil_sync_ultima_hoje">Última atualização: hoje às %1$s</string>
+    <string name="perfil_sync_ultima_ontem">Última atualização: ontem às %1$s</string>
+    <string name="perfil_sync_ultima_outro">Última atualização: %1$s às %2$s</string>
+    <plurals name="perfil_sync_pendentes">
+        <item quantity="one">%d ação por sincronizar</item>
+        <item quantity="other">%d ações por sincronizar</item>
+    </plurals>
+    <string name="perfil_sync_sem_ligacao">Sem ligação</string>
+    <plurals name="perfil_sync_atencao">
+        <item quantity="one">%d ação requer atenção</item>
+        <item quantity="other">%d ações requerem atenção</item>
+    </plurals>
+    <string name="perfil_sync_expirada">Sessão expirada</string>
+
+    <string name="perfil_cancelar">Cancelar</string>
+    <string name="perfil_terminar">Terminar sessão</string>
+    <string name="perfil_terminar_titulo">Terminar sessão?</string>
+    <string name="perfil_terminar_mensagem">Vais sair desta conta neste dispositivo.</string>
+    <string name="perfil_terminar_e_perder">Terminar e perder</string>
+    <plurals name="perfil_terminar_perde">
+        <item quantity="one">Tens %d ação que ainda não foi sincronizada. Se terminares a sessão agora, perde-se.</item>
+        <item quantity="other">Tens %d ações que ainda não foram sincronizadas. Se terminares a sessão agora, perdem-se.</item>
+    </plurals>
+    <string name="perfil_permissao_recusada">Sem a permissão de notificações o lembrete não pode ser enviado. Podes ativá-la nas definições do sistema.</string>
+
+    <!-- Notificação do lembrete (também usada na pré-visualização) -->
+    <string name="perfil_notif_canal">Lembretes diários</string>
+    <string name="perfil_notif_canal_desc">Lembra-te de registar uma ação ecológica.</string>
+    <plurals name="perfil_streak_risco">
+        <item quantity="one">O teu streak de %d dia está em risco</item>
+        <item quantity="other">O teu streak de %d dias está em risco</item>
+    </plurals>
+    <string name="perfil_notif_simples">Já registaste a tua ação de hoje?</string>
+    <string name="perfil_notif_corpo">Regista uma ação antes das 23:59.</string>
+    <string name="perfil_notif_registar">Registar agora</string>
+    <string name="perfil_notif_adiar">Adiar</string>
+
+    <!-- 15 Lembretes -->
+    <string name="lembretes_title">Lembretes</string>
+    <string name="lembretes_hora">Hora</string>
+    <string name="lembretes_wifi">Apenas com Wi-Fi</string>
+    <string name="lembretes_wifi_ajuda">O lembrete só é enviado com Wi-Fi ligado.</string>
+    <string name="lembretes_streak">Avisar se o streak estiver em risco</string>
+    <string name="lembretes_previsualizacao">Pré-visualização</string>
+    <string name="lembretes_preview_origem">EcoTrack · agora</string>
+    <string name="lembretes_preview_sem_streak">Ainda não registaste nenhuma ação hoje</string>
+    <string name="lembretes_definicoes">Definições</string>
+    <string name="lembretes_permissao_ativa">Permissão de notificações: ativa</string>
+    <string name="lembretes_permissao_desativada">Permissão de notificações: desativada</string>
+
+    <!-- 16 Segurança -->
+    <string name="seguranca_title">Segurança</string>
+    <string name="seguranca_passkey">Entrar com passkey</string>
+    <string name="seguranca_biometrico">Desbloqueio biométrico</string>
+    <string name="seguranca_indisponivel">Ainda não disponível nesta versão.</string>
+    <string name="seguranca_alterar_palavra_passe">Alterar palavra-passe</string>
+    <string name="seguranca_conta_ligada">Conta ligada</string>
+    <string name="seguranca_conta_email">Email</string>
+    <string name="seguranca_sessoes">Sessões ativas</string>
+    <string name="seguranca_este_dispositivo">Este dispositivo</string>
+    <string name="seguranca_exportar">Exportar os meus dados</string>
+    <string name="seguranca_exportar_assunto">As minhas ações EcoTrack</string>
+    <string name="seguranca_demo">Modo de demonstração: as contas ficam guardadas apenas neste dispositivo.</string>
+    <string name="seguranca_nota_cloud">A tua conta é gerida pelo Firebase Authentication e as tuas ações são guardadas no Firebase Firestore.</string>
+    <string name="seguranca_eliminar_reauth">Por segurança, termina a sessão, volta a entrar e repete este passo. Os teus dados na cloud já foram apagados; falta apagar a conta.</string>
+    <string name="seguranca_eliminar_falhou">Não foi possível eliminar a conta. Verifica a ligação e tenta outra vez.</string>
+    <string name="seguranca_eliminar">Eliminar conta</string>
+    <string name="seguranca_eliminar_mensagem">Eliminar a conta apaga os teus dados neste dispositivo e no servidor. Não pode ser desfeito.</string>
+    <string name="seguranca_eliminar_confirmar">Eliminar</string>
+    <string name="seguranca_pw_atual">Palavra-passe atual</string>
+    <string name="seguranca_pw_nova">Nova palavra-passe</string>
+    <string name="seguranca_pw_guardar">Guardar</string>
+    <string name="seguranca_pw_alterada">Palavra-passe alterada</string>
+    <string name="seguranca_pw_errada">Palavra-passe atual incorreta</string>
+    <string name="seguranca_pw_fraca">Mínimo de 8 caracteres</string>
+    <string name="seguranca_indisponivel_agora">Servidor de contas indisponível. Tenta mais tarde.</string>
+</resources>

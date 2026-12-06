@@ -1,0 +1,23 @@
+<resources>
+    <string name="impacto_title">O meu impacto</string>
+    <string name="impacto_semana">Semana</string>
+    <string name="impacto_mes">Mês</string>
+    <string name="impacto_total">Total</string>
+    <string name="impacto_dest_semana">CO2 evitado esta semana</string>
+    <string name="impacto_dest_mes">CO2 evitado este mês</string>
+    <string name="impacto_dest_total">CO2 evitado no total</string>
+    <string name="impacto_delta_semana">%1$s face à semana anterior</string>
+    <string name="impacto_delta_mes">%1$s face ao mês anterior</string>
+    <string name="impacto_chart_dia">CO2 por dia (kg)</string>
+    <string name="impacto_chart_semana">CO2 por semana (kg)</string>
+    <string name="impacto_chart_mes">CO2 por mês (kg)</string>
+    <string name="impacto_sem_dados">Sem dados neste período</string>
+    <string name="impacto_semana_n_curto">S%1$d</string>
+    <string name="impacto_semana_n">Semana %1$d</string>
+    <string name="impacto_chart_item">%1$s: %2$s kg</string>
+    <string name="impacto_agua">Água poupada</string>
+    <string name="impacto_refeicoes">Refeições vegetarianas</string>
+    <string name="impacto_veg_co2">≈ %1$s kg CO2 evitados</string>
+    <string name="impacto_link_descobrir">Descobrir dicas e qualidade do ar</string>
+    <string name="impacto_link_historico">Ver histórico completo</string>
+</resources>

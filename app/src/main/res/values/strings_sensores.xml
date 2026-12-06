@@ -1,0 +1,35 @@
+<resources>
+    <string name="sensores_title">Registar caminhada</string>
+    <string name="sensores_modo_manual">Manual</string>
+    <string name="sensores_modo_sensores">Sensores</string>
+    <string name="sensores_passos_titulo">Passos (sensor)</string>
+    <string name="sensores_passos_valor">%1$s passos</string>
+    <string name="sensores_passos_km">≈ %1$s km</string>
+    <string name="sensores_sem_sensor">Este dispositivo não tem contador de passos</string>
+    <string name="sensores_gps_titulo">Percurso GPS</string>
+    <string name="sensores_gps_valor">%1$s km · %2$d min</string>
+    <string name="sensores_gps_nota">O percurso não é guardado, só a distância.</string>
+    <string name="sensores_foto_titulo">Foto (opcional)</string>
+    <string name="sensores_foto_marcador">img</string>
+    <string name="sensores_foto_descricao">Foto da ação</string>
+    <string name="sensores_tirar_foto">Tirar foto</string>
+    <string name="sensores_galeria">Escolher da galeria</string>
+    <string name="sensores_foto_local">A foto fica guardada só neste dispositivo.</string>
+    <string name="sensores_foto_erro">Não foi possível guardar a foto.</string>
+    <string name="sensores_chip_loc_ativa">Localização: ativa</string>
+    <string name="sensores_chip_loc_sem_permissao">Localização: sem permissão</string>
+    <string name="sensores_chip_loc_desligada">Localização: desligada</string>
+    <string name="sensores_chip_passos_ativos">Passos: ativos</string>
+    <string name="sensores_chip_passos_sem_permissao">Passos: sem permissão</string>
+    <string name="sensores_chip_passos_sem_sensor">Passos: sem sensor</string>
+    <string name="sensores_dica_andar">Começa a andar: a distância aparece aqui.</string>
+    <string name="sensores_dica_manual">Se recusares as permissões, podes introduzir a distância manualmente.</string>
+    <string name="sensores_guardar">Guardar ação</string>
+    <string name="sensores_abrir_definicoes">Abrir definições</string>
+    <string name="sensores_perm_loc_titulo">Permitir que a EcoTrack aceda à localização?</string>
+    <string name="sensores_perm_loc_texto">Usamos a localização só durante o registo para medir a distância. Não guardamos o percurso.</string>
+    <string name="sensores_perm_passos_titulo">Permitir que a EcoTrack aceda à atividade física?</string>
+    <string name="sensores_perm_passos_texto">Usamos o contador de passos do telemóvel para estimar a distância.</string>
+    <string name="sensores_perm_continuar">Continuar</string>
+    <string name="sensores_perm_agora_nao">Agora não</string>
+</resources>

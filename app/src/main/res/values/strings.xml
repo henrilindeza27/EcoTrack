@@ -1,0 +1,40 @@
+<resources>
+    <!-- Partilhado por toda a app. Strings de um ecrã vão em strings_<ecrã>.xml. -->
+    <string name="app_name">Eco Track</string>
+
+    <string name="nav_inicio">Início</string>
+    <string name="nav_impacto">Impacto</string>
+    <string name="nav_registar">Registar</string>
+    <string name="nav_conquistas">Conquistas</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="nav_voltar">Voltar</string>
+
+    <string name="category_transporte">Transporte</string>
+    <string name="category_alimentacao">Alimentação</string>
+    <string name="category_agua">Água</string>
+    <string name="category_reciclagem">Reciclagem</string>
+    <string name="category_energia">Energia</string>
+
+    <string name="unit_km">km</string>
+    <string name="unit_vezes">vezes</string>
+    <string name="unit_horas">h</string>
+
+    <string name="action_caminhar">Caminhar</string>
+    <string name="action_caminhar_title">Caminhada</string>
+    <string name="action_bicicleta">Bicicleta</string>
+    <string name="action_transporte_publico">Transporte público</string>
+    <string name="action_boleia_partilhada">Boleia partilhada</string>
+    <string name="action_prato_vegetariano">Prato vegetariano</string>
+    <string name="action_duche_curto">Duche de 5 min</string>
+    <string name="action_reciclagem_vidro">Reciclagem de vidro</string>
+    <string name="action_luzes_desligadas">Luzes desligadas</string>
+
+    <string name="impact_co2">%1$s kg CO2</string>
+    <string name="impact_water">%1$s L</string>
+
+    <!-- Os três estados que o utilizador distingue -->
+    <string name="sync_pending">Por sincronizar</string>
+    <string name="sync_pending_long">Guardado neste dispositivo. Sincroniza sozinho quando houver ligação.</string>
+    <string name="sync_synced">Sincronizado</string>
+    <string name="sync_attention">Requer atenção</string>
+</resources>

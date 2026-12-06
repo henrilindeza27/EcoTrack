@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada utilizador autenticado só lê e escreve debaixo de users/{o seu uid}
+    // (actions e ops). Tudo o resto fica negado por omissão.
+    //
+    // De propósito NÃO há validação de campos aqui: uma recusa por regra chega à app como
+    // PERMISSION_DENIED e seria confundida com sessão inválida (pedia novo login em vez de
+    // mostrar "dados inválidos"). A validação é feita no cliente por ServerRules.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<resources>
+    <string name="conquistas_title">Conquistas</string>
+    <string name="conquistas_streak_um">Streak atual: 1 dia</string>
+    <string name="conquistas_streak_varios">Streak atual: %1$d dias</string>
+    <string name="conquistas_melhor">Melhor: %1$d</string>
+    <string name="conquistas_ranking">Ver ranking da comunidade</string>
+    <string name="conquistas_medalhas">Medalhas</string>
+    <string name="conquistas_medalha_desbloqueada">Medalha %1$s, desbloqueada</string>
+    <string name="conquistas_medalha_bloqueada">Medalha %1$s, por desbloquear</string>
+    <string name="conquistas_desconhecida">?</string>
+
+    <!-- Nomes dos níveis (provisório, ver domain/Progress.kt) -->
+    <string name="nivel_1">Eco-Iniciante</string>
+    <string name="nivel_2">Eco-Aprendiz</string>
+    <string name="nivel_3">Eco-Explorador</string>
+    <string name="nivel_4">Eco-Guardião</string>
+    <string name="nivel_5">Eco-Herói</string>
+
+    <string name="medalha_primeiro_passo">Primeiro passo</string>
+    <string name="medalha_sete_dias">7 dias seguidos</string>
+    <string name="medalha_agua_amiga">Água amiga</string>
+    <string name="medalha_vegetariano">Vegetariano</string>
+    <string name="medalha_pe_leve">Pé leve</string>
+    <string name="medalha_trinta_dias">30 dias</string>
+    <string name="medalha_reciclador">Reciclador</string>
+    <string name="medalha_bike_hero">Bike hero</string>
+    <string name="medalha_eco_heroi">Eco-herói</string>
+
+    <string name="medalha_como_primeiro_passo">Regista a tua primeira ação</string>
+    <string name="medalha_como_sete_dias">Regista ações durante 7 dias seguidos</string>
+    <string name="medalha_como_agua_amiga">Regista 5 ações de água</string>
+    <string name="medalha_como_vegetariano">Regista 3 refeições vegetarianas</string>
+    <string name="medalha_como_pe_leve">Caminha 50 km no total</string>
+    <string name="medalha_como_trinta_dias">Regista ações durante 30 dias seguidos</string>
+    <string name="medalha_como_reciclador">Regista 10 ações de reciclagem</string>
+    <string name="medalha_como_bike_hero">Pedala 100 km no total</string>
+    <string name="medalha_como_eco_heroi">Chega ao nível 5</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os ids têm de coincidir com os destinos de nav_graph.xml. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/inicioFragment"
+        android:icon="@drawable/ic_nav_inicio"
+        android:title="@string/nav_inicio" />
+    <item
+        android:id="@+id/impactoFragment"
+        android:icon="@drawable/ic_nav_impacto"
+        android:title="@string/nav_impacto" />
+    <item
+        android:id="@+id/registarFragment"
+        android:icon="@drawable/ic_nav_registar"
+        android:title="@string/nav_registar" />
+    <item
+        android:id="@+id/conquistasFragment"
+        android:icon="@drawable/ic_nav_conquistas"
+        android:title="@string/nav_conquistas" />
+    <item
+        android:id="@+id/perfilFragment"
+        android:icon="@drawable/ic_nav_perfil"
+        android:title="@string/nav_perfil" />
+</menu>

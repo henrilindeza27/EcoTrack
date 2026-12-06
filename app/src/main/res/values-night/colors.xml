@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="eco_primary">#4CC38A</color>
+    <color name="eco_on_primary">#06301C</color>
+    <color name="eco_primary_container">#1F6B47</color>
+    <color name="eco_on_primary_container">#D5F2E0</color>
+    <color name="eco_secondary">#9FCFB2</color>
+    <color name="eco_secondary_container">#1D4A33</color>
+    <color name="eco_on_secondary_container">#D5E8D8</color>
+    <color name="eco_background">#0F2A1D</color>
+    <color name="eco_surface_container">#173A28</color>
+    <color name="eco_surface_container_high">#1E4631</color>
+    <color name="eco_on_surface">#E6F2E9</color>
+    <color name="eco_on_surface_variant">#A9C4B2</color>
+    <color name="eco_outline">#7FA08B</color>
+    <color name="eco_outline_variant">#2C5440</color>
+</resources>

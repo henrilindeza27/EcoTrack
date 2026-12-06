@@ -1,0 +1,21 @@
+<resources>
+    <string name="historico_title">Histórico</string>
+    <string name="historico_filtro_tudo">Tudo</string>
+    <string name="historico_hoje">Hoje</string>
+    <string name="historico_ontem">Ontem</string>
+    <string name="historico_hora_pendente">%1$s · por sincronizar</string>
+    <string name="historico_hora_atencao">%1$s · requer atenção</string>
+    <string name="historico_rodape">Desliza para apagar · toca para ver detalhe</string>
+
+    <string name="historico_apagar_titulo">Apagar esta ação?</string>
+    <string name="historico_apagar_mensagem">Deixa de aparecer no teu histórico.</string>
+    <string name="historico_apagar_confirmar">Apagar</string>
+    <string name="historico_apagar_cancelar">Cancelar</string>
+    <string name="historico_acao_apagar">Apagar</string>
+
+    <string name="historico_vazio_offline_titulo">Ainda não há dados neste dispositivo</string>
+    <string name="historico_vazio_offline_texto">Liga-te à internet para carregar o teu histórico. Entretanto podes registar ações: ficam guardadas aqui e sincronizam depois.</string>
+    <string name="historico_vazio_titulo">Ainda não registaste ações</string>
+    <string name="historico_vazio_registar">Registar ação</string>
+    <string name="historico_vazio_filtro">Sem ações nesta categoria</string>
+</resources>

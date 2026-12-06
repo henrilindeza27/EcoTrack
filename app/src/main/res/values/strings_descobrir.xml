@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="descobrir_title">Descobrir</string>
+
+    <!-- Partilhado com a Comunidade -->
+    <string name="descobrir_demo_titulo">Dados de demonstração</string>
+    <string name="descobrir_demo_texto">As dicas, a qualidade do ar e o ranking ainda não vêm do servidor.</string>
+    <string name="descobrir_tentar">Tentar</string>
+    <string name="descobrir_faixa_sem_resposta">Sem resposta do servidor</string>
+    <string name="descobrir_faixa_sem_ligacao">Sem ligação</string>
+    <string name="descobrir_a_carregar">A carregar</string>
+
+    <string name="descobrir_chip_dicas">Dicas</string>
+    <string name="descobrir_chip_ar">Qualidade do ar</string>
+    <string name="descobrir_ar_titulo">Qualidade do ar na tua zona</string>
+    <string name="descobrir_ar_valor">%1$s · índice %2$d</string>
+    <string name="descobrir_ar_boa">Boa</string>
+    <string name="descobrir_ar_moderada">Moderada</string>
+    <string name="descobrir_ar_ma">Má</string>
+    <string name="descobrir_ar_exemplo">Valor de exemplo</string>
+    <string name="descobrir_ar_explicacao">Quanto mais baixo o índice, melhor a qualidade do ar. Este valor é apenas um exemplo e não corresponde à tua zona.</string>
+    <string name="descobrir_dicas_titulo">Dicas ecológicas</string>
+
+    <string name="descobrir_vazio_titulo">Ainda não há dicas neste dispositivo</string>
+    <string name="descobrir_vazio_texto">Liga-te à internet e tenta outra vez.</string>
+
+    <string name="descobrir_rodape_agora">Atualizado agora mesmo</string>
+    <string name="descobrir_rodape_cache">Atualizado %1$s · dados em cache</string>
+    <string name="descobrir_tempo_agora">agora mesmo</string>
+    <string name="descobrir_tempo_min">há %1$d min</string>
+    <string name="descobrir_tempo_horas">há %1$d h</string>
+    <string name="descobrir_tempo_ontem">ontem</string>
+</resources>

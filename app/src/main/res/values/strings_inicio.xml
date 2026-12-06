@@ -1,0 +1,53 @@
+<resources>
+    <!-- 03 Início -->
+    <string name="inicio_ola">Olá, eco-herói!</string>
+    <string name="inicio_streak_titulo">Streak diário</string>
+    <string name="inicio_streak_um">1 dia seguido</string>
+    <string name="inicio_streak_varios">%1$d dias seguidos</string>
+    <string name="inicio_streak_desc">Streak diário, %1$s; esta semana registaste em %2$d de 7 dias</string>
+    <string-array name="painel_dias_letras">
+        <item>S</item>
+        <item>T</item>
+        <item>Q</item>
+        <item>Q</item>
+        <item>S</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string name="inicio_nivel">Nível %1$d · %2$s</string>
+    <string name="inicio_xp">%1$d / %2$d XP</string>
+    <string name="inicio_nivel_xp_curto">Nível %1$d · %2$d/%3$d XP</string>
+    <string name="inicio_impacto_hoje">Impacto de hoje</string>
+    <string name="inicio_co2_evitado">CO2 evitado</string>
+    <string name="inicio_agua_poupada">Água poupada</string>
+    <string name="inicio_co2_equiv">≈ %1$d dias a carregar o telemóvel</string>
+    <string name="inicio_agua_equiv">≈ %1$d dias de água para beber</string>
+    <string name="painel_kg">%1$s kg</string>
+    <string name="painel_litros">%1$s L</string>
+    <string name="inicio_esta_semana">Esta semana</string>
+    <string name="inicio_semana_delta">%1$s face à anterior</string>
+    <string name="inicio_acoes_recentes">Ações recentes</string>
+    <string name="inicio_sem_acoes">Ainda não registaste ações. Começa pela primeira!</string>
+    <string name="inicio_registar">+ Registar ação</string>
+    <string name="inicio_tempo_min">há %1$d min</string>
+    <string name="inicio_tempo_h">há %1$d h</string>
+    <string name="inicio_tempo_ontem">ontem</string>
+
+    <!-- 05 Ação registada -->
+    <string name="acao_ok">OK</string>
+    <string name="acao_registada">Ação registada!</string>
+    <string name="acao_xp">+%1$d XP</string>
+    <string name="acao_impacto_titulo">Impacto desta ação</string>
+    <string name="acao_co2">%1$s kg CO2 evitados</string>
+    <string name="acao_co2_equiv">≈ carregar o telemóvel durante %1$d dias</string>
+    <string name="acao_agua">%1$s L de água poupados</string>
+    <string name="acao_agua_equiv">≈ %1$d dias de água para beber</string>
+    <string name="acao_sync_pendente">Guardada neste dispositivo. Sincroniza sozinha quando houver ligação.</string>
+    <string name="acao_sync_sincronizada">Sincronizada</string>
+    <string name="acao_streak_um">Streak de 1 dia</string>
+    <string name="acao_streak_varios">Streak de %1$d dias</string>
+    <string name="acao_recorde">Novo recorde pessoal!</string>
+    <string name="acao_conquista">Conquista desbloqueada</string>
+    <string name="acao_ver_impacto">Ver o meu impacto</string>
+    <string name="acao_voltar_inicio">Voltar ao início</string>
+</resources>

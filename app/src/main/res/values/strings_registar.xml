@@ -1,0 +1,19 @@
+<resources>
+    <string name="registar_title">Registar ação</string>
+    <string name="registar_title_edit">Editar ação</string>
+    <string name="registar_categoria">Categoria</string>
+    <string name="registar_o_que_fizeste">O que fizeste?</string>
+    <string name="registar_label_distancia">Distância</string>
+    <string name="registar_label_quantidade">Quantidade</string>
+    <string name="registar_label_horas">Horas</string>
+    <string name="registar_impacto_titulo">Impacto estimado</string>
+    <string name="registar_impacto_co2">%1$s kg CO2 poupados</string>
+    <string name="registar_impacto_co2_equiv">≈ carregar o telemóvel durante %1$d dias</string>
+    <string name="registar_impacto_agua">%1$s L poupados</string>
+    <string name="registar_impacto_agua_equiv">≈ %1$d dias de água para beber</string>
+    <string name="registar_medir_sensores">Medir com sensores e foto</string>
+    <string name="registar_seta">&gt;</string>
+    <string name="registar_guardar">Guardar ação</string>
+    <string name="registar_erro_zero">Indica um valor maior que zero</string>
+    <string name="registar_erro_alto">Valor demasiado alto</string>
+</resources>

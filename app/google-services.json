@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "381807695540",
+    "project_id": "ecotracker-65f47",
+    "storage_bucket": "ecotracker-65f47.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:381807695540:android:f3c4ac8010be89e87629e1",
+        "android_client_info": {
+          "package_name": "pt.ubi.di.pdm.ecotrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATSfYyPnZkuyJQUfZyWOMcaqC5PfIIYWg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Contrato de navegação: um destino por frame do Figma (o número está no comentário).
+  Navega-se por id de destino: findNavController().navigate(R.id.xFragment, bundleOf(ARG_ACTION_ID to id)).
+  O destino inicial é escolhido na MainActivity: boasVindas sem sessão, inicio com sessão.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inicioFragment">
+
+    <!-- 01 Boas-vindas -->
+    <fragment
+        android:id="@+id/boasVindasFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.auth.BoasVindasFragment" />
+
+    <!-- 02 Entrar -->
+    <fragment
+        android:id="@+id/entrarFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.auth.EntrarFragment" />
+
+    <!-- 17 Criar conta -->
+    <fragment
+        android:id="@+id/criarContaFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.auth.CriarContaFragment" />
+
+    <!-- 03 Início (18 modo escuro, 19 tablet) -->
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.inicio.InicioFragment" />
+
+    <!-- 04 Registar ação. Com actionId edita essa ação; sem ele cria uma nova. -->
+    <fragment
+        android:id="@+id/registarFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.registar.RegistarFragment">
+        <argument
+            android:name="actionId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <!-- 05 Ação registada -->
+    <fragment
+        android:id="@+id/acaoRegistadaFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.inicio.AcaoRegistadaFragment">
+        <argument
+            android:name="actionId"
+            app:argType="string" />
+    </fragment>
+
+    <!-- 06 Impacto -->
+    <fragment
+        android:id="@+id/impactoFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.impacto.ImpactoFragment" />
+
+    <!-- 07 Conquistas -->
+    <fragment
+        android:id="@+id/conquistasFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.conquistas.ConquistasFragment" />
+
+    <!-- 08 Perfil e definições -->
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.perfil.PerfilFragment" />
+
+    <!-- 09 Histórico -->
+    <fragment
+        android:id="@+id/historicoFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.historico.HistoricoFragment" />
+
+    <!-- 10 Detalhe da ação -->
+    <fragment
+        android:id="@+id/detalheFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.detalhe.DetalheFragment">
+        <argument
+            android:name="actionId"
+            app:argType="string" />
+        <deepLink app:uri="ecotrack://acao/{actionId}" />
+    </fragment>
+
+    <!-- 11 Registar com sensores e foto (12 é o pedido de permissão feito a partir daqui) -->
+    <fragment
+        android:id="@+id/sensoresFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.sensores.SensoresFragment" />
+
+    <!-- 13 Descobrir -->
+    <fragment
+        android:id="@+id/descobrirFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.descobrir.DescobrirFragment" />
+
+    <!-- 14 Comunidade -->
+    <fragment
+        android:id="@+id/comunidadeFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.comunidade.ComunidadeFragment" />
+
+    <!-- 15 Lembretes e notificações -->
+    <fragment
+        android:id="@+id/lembretesFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.perfil.LembretesFragment" />
+
+    <!-- 16 Segurança e conta -->
+    <fragment
+        android:id="@+id/segurancaFragment"
+        android:name="pt.ubi.di.pdm.ecotrack.ui.perfil.SegurancaFragment" />
+</navigation>

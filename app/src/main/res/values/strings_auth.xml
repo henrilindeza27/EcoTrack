@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Boas-vindas -->
+    <string name="auth_boas_vindas_titulo">Pequenos passos diários. Impacto ecológico real.</string>
+    <string name="auth_boas_vindas_texto">Regista ações em 5 segundos e vê quanto CO2 e água poupaste.</string>
+    <string name="auth_comecar">Começar</string>
+    <string name="auth_ja_tenho_conta">Já tenho conta</string>
+
+    <!-- Entrar -->
+    <string name="auth_entrar_title">Entrar</string>
+    <string name="auth_logo_eco">Eco</string>
+    <string name="auth_logo_nome">EcoTrack</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_palavra_passe">Palavra-passe</string>
+    <string name="auth_esqueci">Esqueci-me da palavra-passe</string>
+    <string name="auth_esqueci_email_primeiro">Escreve primeiro o teu email.</string>
+    <string name="auth_esqueci_enviado">Se existir uma conta com esse email, enviámos instruções para repor a palavra-passe.</string>
+    <string name="auth_esqueci_demo">A recuperação da palavra-passe não existe em modo de demonstração.</string>
+    <string name="auth_entrar">Entrar</string>
+    <string name="auth_a_entrar">A entrar</string>
+    <string name="auth_ou">ou</string>
+    <string name="auth_google">Continuar com Google</string>
+    <string name="auth_google_nota">Ainda não disponível nesta versão.</string>
+    <string name="auth_sem_conta">Não tens conta?</string>
+    <string name="auth_criar_conta_link">Criar conta</string>
+    <string name="auth_erro_credenciais">Email ou palavra-passe incorretos.</string>
+    <string name="auth_erro_servidor">Não foi possível contactar o servidor. Verifica a ligação e tenta outra vez.</string>
+
+    <!-- Criar conta -->
+    <string name="auth_criar_conta_title">Criar conta</string>
+    <string name="auth_nome">Nome</string>
+    <string name="auth_erro_nome">Indica o teu nome</string>
+    <string name="auth_erro_email">Email inválido</string>
+    <string name="auth_erro_email_existe">Já existe uma conta com este email.</string>
+    <string name="auth_erro_palavra_passe">Mínimo de 8 caracteres</string>
+    <string name="auth_politica">Aceito a política de privacidade</string>
+    <string name="auth_criar_conta">Criar conta</string>
+    <string name="auth_a_criar">A criar conta</string>
+</resources>

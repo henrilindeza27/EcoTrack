@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="comunidade_title">Comunidade</string>
+    <string name="comunidade_amigos">Amigos</string>
+    <string name="comunidade_global">Global</string>
+    <string name="comunidade_ranking_titulo">Ranking semanal · CO2 evitado</string>
+    <string name="comunidade_chip_sincronizado">Sincronizado</string>
+    <string name="comunidade_chip_cache">Em cache</string>
+    <string name="comunidade_chip_offline">Sem ligação</string>
+    <string name="comunidade_chip_a_atualizar">A atualizar…</string>
+    <string name="comunidade_tu">Tu</string>
+    <string name="comunidade_kg">%1$s kg</string>
+    <string name="comunidade_lugar">%1$d.º lugar, %2$s, %3$s kg de CO2</string>
+    <string name="comunidade_convidar">Convidar amigos</string>
+    <string name="comunidade_convidar_texto">Junta-te a mim na EcoTrack e vê quanto CO2 conseguimos poupar.</string>
+    <string name="comunidade_convidar_escolher">Convidar amigos</string>
+    <string name="comunidade_vazio_titulo">Ainda não há ranking neste dispositivo</string>
+    <string name="comunidade_vazio_texto">Liga-te à internet e tenta outra vez.</string>
+</resources>

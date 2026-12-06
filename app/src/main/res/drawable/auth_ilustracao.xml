@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="220dp"
+    android:viewportWidth="320"
+    android:viewportHeight="220">
+    <!-- Céu: retângulo de cantos arredondados -->
+    <path
+        android:fillColor="?attr/colorSecondaryContainer"
+        android:pathData="M24,0H296A24,24 0 0 1 320,24V196A24,24 0 0 1 296,220H24A24,24 0 0 1 0,196V24A24,24 0 0 1 24,0Z" />
+    <!-- Sol -->
+    <path
+        android:fillColor="?attr/colorTertiary"
+        android:pathData="M230,70m-28,0a28,28 0 1,1 56,0a28,28 0 1,1 -56,0" />
+    <!-- Colina de trás -->
+    <path
+        android:fillColor="?attr/colorPrimaryContainer"
+        android:pathData="M120,220C130,150 230,130 320,160V196A24,24 0 0 1 296,220Z" />
+    <!-- Colina da frente -->
+    <path
+        android:fillColor="?attr/colorPrimary"
+        android:pathData="M24,220A24,24 0 0 1 0,196V150C60,110 150,140 190,220Z" />
+</vector>

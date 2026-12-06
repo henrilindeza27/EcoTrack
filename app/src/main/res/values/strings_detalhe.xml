@@ -1,0 +1,40 @@
+<resources>
+    <string name="detalhe_title">Detalhe da ação</string>
+    <string name="detalhe_foto">Foto da ação</string>
+    <string name="detalhe_meta">%1$s, %2$s · %3$s · Origem: %4$s</string>
+    <string name="detalhe_origem_manual">Manual</string>
+    <string name="detalhe_origem_sensor">Sensores</string>
+    <string name="detalhe_co2_titulo">CO2 evitado</string>
+    <string name="detalhe_co2_valor">%1$s kg</string>
+    <string name="detalhe_co2_equiv">≈ %1$d dias a carregar o telemóvel</string>
+    <string name="detalhe_agua_titulo">Água poupada</string>
+    <string name="detalhe_agua_valor">%1$s L</string>
+    <string name="detalhe_agua_equiv">≈ %1$d dias de água para beber</string>
+    <string name="detalhe_recompensa_titulo">Recompensa</string>
+    <string name="detalhe_recompensa_valor">+%1$d XP</string>
+    <string name="detalhe_link">Link: ecotrack://acao/%1$s</string>
+    <string name="detalhe_editar">Editar ação</string>
+    <string name="detalhe_apagar">Apagar ação</string>
+    <string name="detalhe_ja_nao_existe">Esta ação já não existe</string>
+
+    <string name="detalhe_apagar_titulo">Apagar esta ação?</string>
+    <string name="detalhe_apagar_mensagem">Deixa de aparecer no teu histórico.</string>
+    <string name="detalhe_apagar_confirmar">Apagar</string>
+    <string name="detalhe_cancelar">Cancelar</string>
+    <string name="detalhe_confirmar_mensagem">Esta decisão não pode ser desfeita.</string>
+
+    <string name="detalhe_atencao_titulo">Requer atenção</string>
+    <string name="detalhe_atencao_conflito">Esta ação foi alterada noutro dispositivo.</string>
+    <string name="detalhe_atencao_conflito_apagar">Apagaste esta ação, mas ela foi alterada noutro dispositivo.</string>
+    <string name="detalhe_atencao_nao_encontrada">Esta ação foi apagada noutro dispositivo.</string>
+    <string name="detalhe_atencao_invalida">O servidor não aceitou esta ação: %1$s</string>
+    <string name="detalhe_versao_local">A tua versão: %1$s</string>
+    <string name="detalhe_versao_servidor">Versão do servidor: %1$s</string>
+    <string name="detalhe_btn_manter_minha">Manter a minha</string>
+    <string name="detalhe_btn_usar_servidor">Usar a do servidor</string>
+    <string name="detalhe_btn_apagar_mesmo_assim">Apagar mesmo assim</string>
+    <string name="detalhe_btn_manter_servidor">Manter a do servidor</string>
+    <string name="detalhe_btn_voltar_criar">Voltar a criar</string>
+    <string name="detalhe_btn_apagar_tambem">Apagar também aqui</string>
+    <string name="detalhe_btn_descartar">Descartar alteração</string>
+</resources>
