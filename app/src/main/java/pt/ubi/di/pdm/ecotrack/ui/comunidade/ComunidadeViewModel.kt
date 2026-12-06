@@ -13,18 +13,15 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import pt.ubi.di.pdm.ecotrack.community.RankEntry
 import pt.ubi.di.pdm.ecotrack.community.RankScope
+import pt.ubi.di.pdm.ecotrack.community.weekCo2
 import pt.ubi.di.pdm.ecotrack.data.ActionRepository
-import pt.ubi.di.pdm.ecotrack.data.local.ActionEntity
 import pt.ubi.di.pdm.ecotrack.discover.CacheState
 import pt.ubi.di.pdm.ecotrack.discover.CachedStore
 import pt.ubi.di.pdm.ecotrack.discover.Notice
 import pt.ubi.di.pdm.ecotrack.discover.ScreenMode
 import pt.ubi.di.pdm.ecotrack.discover.notice
 import pt.ubi.di.pdm.ecotrack.discover.screenMode
-import java.time.DayOfWeek
-import java.time.Instant
 import java.time.ZoneId
-import java.time.temporal.TemporalAdjusters
 
 /** `isMe`: o nome a mostrar ("Tu") é texto da UI. */
 data class RankRow(val position: Int, val name: String, val co2Kg: Double, val isMe: Boolean)
@@ -55,7 +52,7 @@ class ComunidadeViewModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     val state: StateFlow<ComunidadeUiState> = scope.flatMapLatest { sc ->
         combine(stores(sc).state, actions.observeActions(), online) { cache, list, isOnline ->
-            build(sc, cache, myWeekCo2(list), isOnline)
+            build(sc, cache, weekCo2(list, clock(), zone), isOnline)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ComunidadeUiState())
 
@@ -73,15 +70,6 @@ class ComunidadeViewModel(
     private fun refresh(force: Boolean) {
         val store = stores(scope.value)
         viewModelScope.launch { if (force) store.refresh() else store.refreshIfStale() }
-    }
-
-    /** CO2 das ações de segunda a domingo da semana atual (fuso do dispositivo). */
-    private fun myWeekCo2(list: List<ActionEntity>): Double {
-        val start = Instant.ofEpochMilli(clock()).atZone(zone).toLocalDate()
-            .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).atStartOfDay(zone)
-        val from = start.toInstant().toEpochMilli()
-        val to = start.plusWeeks(1).toInstant().toEpochMilli()
-        return list.filter { !it.deleted && it.occurredAt in from until to }.sumOf { it.co2Kg }
     }
 
     private fun build(sc: RankScope, cache: CacheState<List<RankEntry>>, myCo2: Double, online: Boolean): ComunidadeUiState {

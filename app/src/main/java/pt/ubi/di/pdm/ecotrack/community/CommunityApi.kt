@@ -3,6 +3,7 @@ package pt.ubi.di.pdm.ecotrack.community
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
 import pt.ubi.di.pdm.ecotrack.AppContainer
@@ -10,14 +11,20 @@ import pt.ubi.di.pdm.ecotrack.discover.CachedRepository
 import pt.ubi.di.pdm.ecotrack.discover.CachedStore
 import pt.ubi.di.pdm.ecotrack.discover.FetchResult
 import pt.ubi.di.pdm.ecotrack.discover.isOnlineNow
+import pt.ubi.di.pdm.ecotrack.data.local.ActionEntity
 import java.io.File
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.temporal.TemporalAdjusters
 
 enum class RankScope { AMIGOS, GLOBAL }
 
 /** Outra pessoa no ranking semanal (CO2 evitado esta semana, em kg). O utilizador não vem daqui. */
 data class RankEntry(val name: String, val co2Kg: Double)
 
-/** Fonte remota do ranking semanal. Ainda não existe backend: só há [FakeCommunityApi]. */
+/** Fonte remota do ranking semanal: [FirestoreCommunityApi] com cloud, [FakeCommunityApi] em demonstração. */
 interface CommunityApi {
     suspend fun weeklyRanking(scope: RankScope): FetchResult<List<RankEntry>>
 }
@@ -85,8 +92,33 @@ class CommunityRepository(
         caches.getValue(scope).forUser(userId)
 }
 
-/** SIMULADO: trocar [FakeCommunityApi] pela implementação real quando existir backend. */
+/** Firestore se a cloud estiver configurada; senão SIMULADO com [FakeCommunityApi]. */
 val AppContainer.communityRepository: CommunityRepository
     get() = single(CommunityRepository::class.java) { ctx ->
-        CommunityRepository(ctx.filesDir, FakeCommunityApi(delayMs = 600, isReachable = { ctx.isOnlineNow() }))
+        val api = if (cloudEnabled) {
+            FirestoreCommunityApi(
+                db = firestore,
+                session = { authRepository.session.value },
+                actions = { actionRepository.observeActions().first() },
+            )
+        } else {
+            FakeCommunityApi(delayMs = 600, isReachable = { ctx.isOnlineNow() })
+        }
+        CommunityRepository(ctx.filesDir, api)
     }
+
+/** Segunda-feira 00:00 da semana de [now], no fuso [zone]. */
+internal fun weekStart(now: Long, zone: ZoneId): ZonedDateTime =
+    Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+        .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).atStartOfDay(zone)
+
+/** Id da semana no ranking: a data da segunda-feira, ex. "2026-12-07". */
+fun weekId(now: Long, zone: ZoneId): String = weekStart(now, zone).toLocalDate().toString()
+
+/** CO2 das ações de segunda a domingo da semana de [now] (fuso [zone]). */
+fun weekCo2(list: List<ActionEntity>, now: Long, zone: ZoneId): Double {
+    val start = weekStart(now, zone)
+    val from = start.toInstant().toEpochMilli()
+    val to = start.plusWeeks(1).toInstant().toEpochMilli()
+    return list.filter { !it.deleted && it.occurredAt in from until to }.sumOf { it.co2Kg }
+}

@@ -52,6 +52,7 @@ class DescobrirFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        if (appContainer.cloudEnabled) binding.demo.textDemo.setText(R.string.descobrir_demo_texto_cloud)
         binding.chipGroup.setOnCheckedStateChangeListener { _, ids ->
             val id = ids.firstOrNull() ?: return@setOnCheckedStateChangeListener
             viewModel.setFilter(if (id == binding.chipAr.id) DiscoverFilter.AR else DiscoverFilter.DICAS)

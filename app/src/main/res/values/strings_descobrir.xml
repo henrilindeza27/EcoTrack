@@ -4,6 +4,7 @@
 
     <!-- Partilhado com a Comunidade -->
     <string name="descobrir_demo_titulo">Dados de demonstração</string>
+    <string name="descobrir_demo_texto_cloud">As dicas e a qualidade do ar ainda não vêm do servidor.</string>
     <string name="descobrir_demo_texto">As dicas, a qualidade do ar e o ranking ainda não vêm do servidor.</string>
     <string name="descobrir_tentar">Tentar</string>
     <string name="descobrir_faixa_sem_resposta">Sem resposta do servidor</string>

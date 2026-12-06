@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 import pt.ubi.di.pdm.ecotrack.auth.AuthRepository
 import pt.ubi.di.pdm.ecotrack.auth.FakeAuthRepository
 import pt.ubi.di.pdm.ecotrack.auth.FirebaseAuthRepository
+import pt.ubi.di.pdm.ecotrack.community.FirestoreCommunityApi
 import pt.ubi.di.pdm.ecotrack.data.remote.FirestoreRemoteApi
 import pt.ubi.di.pdm.ecotrack.data.ActionRepository
 import pt.ubi.di.pdm.ecotrack.data.OfflineActionRepository
@@ -48,7 +49,8 @@ class AppContainer(val context: Context) {
     val cloudEnabled: Boolean =
         Build.FINGERPRINT != "robolectric" && FirebaseApp.getApps(context).isNotEmpty()
 
-    private val firestore: FirebaseFirestore by lazy {
+    /** Só usar com [cloudEnabled]. */
+    val firestore: FirebaseFirestore by lazy {
         FirebaseFirestore.getInstance().apply {
             // O offline é do Room. A cache do SDK fica só em memória para não haver duas cópias
             // locais nem leituras antigas a passarem por estado do servidor.
@@ -68,7 +70,10 @@ class AppContainer(val context: Context) {
                 auth = FirebaseAuth.getInstance(),
                 onSignedIn = onSignedIn,
                 onSignedOut = onSignedOut,
-                deleteCloudData = { FirestoreRemoteApi(firestore, it).deleteAllData() },
+                deleteCloudData = {
+                    FirestoreCommunityApi.deleteEntry(firestore, it)
+                    FirestoreRemoteApi(firestore, it).deleteAllData()
+                },
             )
         } else {
             // SIMULADO: contas só neste dispositivo. Ver [FakeAuthRepository].

@@ -50,6 +50,8 @@ class ComunidadeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        // Com Firebase o ranking é real; o aviso só vale em demonstração.
+        binding.demo.root.isVisible = !appContainer.cloudEnabled
         binding.toggleScope.addOnButtonCheckedListener { _, id, checked ->
             if (checked) viewModel.setScope(if (id == R.id.button_global) RankScope.GLOBAL else RankScope.AMIGOS)
         }
