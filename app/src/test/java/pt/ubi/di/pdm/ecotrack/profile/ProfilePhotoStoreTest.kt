@@ -40,4 +40,21 @@ class ProfilePhotoStoreTest {
         assertNull(store.jpeg("u1"))
         assertEquals(before + 2, store.changes.value)
     }
+
+    @Test fun restoreSavesOnlyWhenThereIsNoLocalPhotoAndTheValueIsUsable() {
+        val store = ProfilePhotoStore(tmp.root)
+        val remote = ProfilePhotoStore(tmp.newFolder()).apply {
+            save("x", ProfilePhotoStore.compress(Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888)))
+        }.base64("x")!!
+
+        assertEquals("base64 inválido", false, store.restore("u1", "%%%"))
+        assertNull(store.jpeg("u1"))
+
+        assertTrue(store.restore("u1", remote))
+        assertNotNull(store.jpeg("u1"))
+
+        val local = store.jpeg("u1")!!.copyOf()
+        assertEquals("já há foto local: não a substitui", false, store.restore("u1", remote))
+        assertTrue(local.contentEquals(store.jpeg("u1")!!))
+    }
 }

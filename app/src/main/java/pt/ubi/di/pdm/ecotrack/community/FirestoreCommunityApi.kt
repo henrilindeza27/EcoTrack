@@ -11,6 +11,7 @@ import pt.ubi.di.pdm.ecotrack.auth.Session
 import pt.ubi.di.pdm.ecotrack.cloud.await
 import pt.ubi.di.pdm.ecotrack.data.local.ActionEntity
 import pt.ubi.di.pdm.ecotrack.discover.FetchResult
+import pt.ubi.di.pdm.ecotrack.profile.ProfilePhotoStore
 import java.time.ZoneId
 import kotlin.random.Random
 
@@ -179,6 +180,25 @@ class FirestoreCommunityApi(
         const val MAX_CO2 = 10_000.0
         const val MAX_PHOTO = 40_000
         private const val TIMEOUT_MS = 20_000L
+
+        /**
+         * Ao entrar: se este dispositivo não tem foto desta conta, recupera a da entrada do ranking.
+         * Melhor esforço (sem rede ou sem entrada fica sem foto). Tem de correr antes da primeira
+         * publicação, que escreve a entrada sem foto quando não há foto local.
+         */
+        suspend fun restorePhoto(db: FirebaseFirestore, userId: String, photos: ProfilePhotoStore) {
+            if (photos.jpeg(userId) != null) return
+            try {
+                withTimeoutOrNull(RESTORE_TIMEOUT_MS) {
+                    db.collection(COLLECTION).document(userId).get(Source.SERVER).await().getString("photo")
+                }?.let { photos.restore(userId, it) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+            }
+        }
+
+        private const val RESTORE_TIMEOUT_MS = 5_000L
 
         /** Apaga a entrada desta conta (ao eliminar a conta). Lança exceção se falhar. */
         suspend fun deleteEntry(db: FirebaseFirestore, userId: String) {

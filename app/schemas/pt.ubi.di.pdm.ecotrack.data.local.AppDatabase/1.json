@@ -1,0 +1,254 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "2a184ffff661d5fec3523a2385841d8b",
+    "entities": [
+      {
+        "tableName": "actions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `type` TEXT NOT NULL, `quantity` REAL NOT NULL, `co2Kg` REAL NOT NULL, `waterL` REAL NOT NULL, `xp` INTEGER NOT NULL, `occurredAt` INTEGER NOT NULL, `source` TEXT NOT NULL, `photoUri` TEXT, `updatedAt` INTEGER NOT NULL, `serverVersion` INTEGER, `syncState` TEXT NOT NULL, `deleted` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantity",
+            "columnName": "quantity",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "co2Kg",
+            "columnName": "co2Kg",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "waterL",
+            "columnName": "waterL",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "xp",
+            "columnName": "xp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "occurredAt",
+            "columnName": "occurredAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoUri",
+            "columnName": "photoUri",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serverVersion",
+            "columnName": "serverVersion",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deleted",
+            "columnName": "deleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "pending_ops",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`seq` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `opId` TEXT NOT NULL, `actionId` TEXT NOT NULL, `type` TEXT NOT NULL, `state` TEXT NOT NULL, `attempts` INTEGER NOT NULL, `errorKind` TEXT, `errorMessage` TEXT, `createdAt` INTEGER NOT NULL, `srv_id` TEXT, `srv_type` TEXT, `srv_quantity` REAL, `srv_co2Kg` REAL, `srv_waterL` REAL, `srv_xp` INTEGER, `srv_occurredAt` INTEGER, `srv_source` TEXT, `srv_updatedAt` INTEGER, `srv_version` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "seq",
+            "columnName": "seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "opId",
+            "columnName": "opId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionId",
+            "columnName": "actionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attempts",
+            "columnName": "attempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorKind",
+            "columnName": "errorKind",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "errorMessage",
+            "columnName": "errorMessage",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serverCopy.id",
+            "columnName": "srv_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "serverCopy.type",
+            "columnName": "srv_type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "serverCopy.quantity",
+            "columnName": "srv_quantity",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "serverCopy.co2Kg",
+            "columnName": "srv_co2Kg",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "serverCopy.waterL",
+            "columnName": "srv_waterL",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "serverCopy.xp",
+            "columnName": "srv_xp",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "serverCopy.occurredAt",
+            "columnName": "srv_occurredAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "serverCopy.source",
+            "columnName": "srv_source",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "serverCopy.updatedAt",
+            "columnName": "srv_updatedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "serverCopy.version",
+            "columnName": "srv_version",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "seq"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_pending_ops_actionId",
+            "unique": false,
+            "columnNames": [
+              "actionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pending_ops_actionId` ON `${TABLE_NAME}` (`actionId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sync_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `lastPullAt` INTEGER, `lastOutcome` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastPullAt",
+            "columnName": "lastPullAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastOutcome",
+            "columnName": "lastOutcome",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2a184ffff661d5fec3523a2385841d8b')"
+    ]
+  }
+}

@@ -45,6 +45,11 @@ android {
     }
 }
 
+// Esquema do Room versionado no git (app/schemas): base para escrever e testar migrações.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)

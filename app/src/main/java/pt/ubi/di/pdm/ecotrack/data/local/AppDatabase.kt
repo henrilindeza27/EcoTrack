@@ -4,11 +4,14 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import pt.ubi.di.pdm.ecotrack.domain.SyncState
 
-// shortcut: exportSchema desligado e sem migrações enquanto a versão for 1; ligar antes da primeira alteração de schema publicada.
+/**
+ * O esquema de cada versão fica em `app/schemas` (exportSchema). Ao mudar uma entidade: subir
+ * `version` e acrescentar uma Migration, nunca destrutiva, porque há ações por sincronizar só aqui.
+ */
 @Database(
     entities = [ActionEntity::class, PendingOpEntity::class, SyncMetaEntity::class],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun actionDao(): ActionDao

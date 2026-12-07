@@ -45,7 +45,7 @@ import pt.ubi.di.pdm.ecotrack.cloud.await
  */
 class FirebaseAuthRepository(
     private val auth: FirebaseAuth,
-    private val onSignedIn: () -> Unit,
+    private val onSignedIn: suspend () -> Unit,
     private val onSignedOut: suspend () -> Unit,
     private val deleteCloudData: suspend (userId: String) -> Unit,
 ) : AuthRepository {

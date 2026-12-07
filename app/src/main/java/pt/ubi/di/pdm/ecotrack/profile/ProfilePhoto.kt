@@ -19,9 +19,8 @@ import kotlin.math.min
  * Não usa o Firebase Storage (exige o plano pago): para o ranking vai em base64 dentro da entrada
  * `leaderboard/{uid}` do Firestore (ver FirestoreCommunityApi), o que cabe no plano gratuito.
  *
- * shortcut: a foto vive no dispositivo; noutro telemóvel com a mesma conta não aparece e, ao
- * publicar o ranking a partir daí, a entrada fica sem foto. Guardar num documento do utilizador
- * se for preciso sincronizar entre dispositivos.
+ * Noutro dispositivo (ou depois de reinstalar) a foto é recuperada dessa entrada ao entrar na conta
+ * ([restore], chamado a partir de FirestoreCommunityApi.restorePhoto).
  */
 class ProfilePhotoStore(private val dir: File) {
     private val _changes = MutableStateFlow(0)
@@ -41,6 +40,23 @@ class ProfilePhotoStore(private val dir: File) {
     fun save(userId: String, jpeg: ByteArray) {
         file(userId).writeBytes(jpeg)
         _changes.value++
+    }
+
+    /**
+     * Guarda a foto vinda do ranking (base64) se este dispositivo ainda não tiver uma desta conta.
+     * Ignora valores inválidos ou maiores do que a app alguma vez gera. true se guardou.
+     */
+    fun restore(userId: String, base64: String): Boolean {
+        if (jpeg(userId) != null) return false
+        val bytes = try {
+            Base64.decode(base64, Base64.DEFAULT)
+        } catch (_: IllegalArgumentException) {
+            return false
+        }
+        val isJpeg = bytes.size > 2 && bytes[0] == 0xFF.toByte() && bytes[1] == 0xD8.toByte()
+        if (!isJpeg || bytes.size > MAX_BYTES || BitmapFactory.decodeByteArray(bytes, 0, bytes.size) == null) return false
+        save(userId, bytes)
+        return true
     }
 
     fun clear(userId: String) {

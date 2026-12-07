@@ -39,9 +39,10 @@ sealed interface RemoteResult<out T> {
 }
 
 /**
- * Contrato da camada remota. Ainda não há backend: a única implementação é [FakeRemoteApi].
+ * Contrato da camada remota. Implementações: [FirestoreRemoteApi] (Firebase) e [FakeRemoteApi]
+ * (modo de demonstração e testes).
  *
- * Requisitos que um backend real tem de cumprir para as garantias da sincronização valerem:
+ * Requisitos que cada implementação tem de cumprir para as garantias da sincronização valerem:
  * - `opId` é uma chave de idempotência: repetir um pedido com o mesmo `opId` devolve o resultado
  *   da primeira vez e não volta a aplicar a escrita.
  * - o `id` da ação é gerado no cliente (UUID) e é o id do recurso no servidor.

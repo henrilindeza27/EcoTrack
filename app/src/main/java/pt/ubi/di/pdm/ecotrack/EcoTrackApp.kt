@@ -69,7 +69,12 @@ class AppContainer(val context: Context) {
         if (cloudEnabled) {
             FirebaseAuthRepository(
                 auth = FirebaseAuth.getInstance(),
-                onSignedIn = onSignedIn,
+                onSignedIn = {
+                    onSignedIn()
+                    FirebaseAuth.getInstance().currentUser?.uid?.let {
+                        FirestoreCommunityApi.restorePhoto(firestore, it, profilePhotos)
+                    }
+                },
                 onSignedOut = onSignedOut,
                 deleteCloudData = {
                     FirestoreCommunityApi.deleteFriendsAndCode(firestore, it)
