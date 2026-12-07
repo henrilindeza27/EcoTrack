@@ -1,5 +1,8 @@
 package pt.ubi.di.pdm.ecotrack.ui.impacto
 
+import pt.ubi.di.pdm.ecotrack.ui.co2Equivalent
+import pt.ubi.di.pdm.ecotrack.ui.waterEquivalent
+import pt.ubi.di.pdm.ecotrack.ui.showEquivalent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,7 +20,6 @@ import kotlinx.coroutines.launch
 import pt.ubi.di.pdm.ecotrack.R
 import pt.ubi.di.pdm.ecotrack.appContainer
 import pt.ubi.di.pdm.ecotrack.databinding.FragmentImpactoBinding
-import pt.ubi.di.pdm.ecotrack.domain.Impact
 import pt.ubi.di.pdm.ecotrack.domain.Period
 import pt.ubi.di.pdm.ecotrack.ui.formatNumber
 import pt.ubi.di.pdm.ecotrack.ui.inicio.signedPercent
@@ -62,7 +64,7 @@ class ImpactoFragment : Fragment() {
             },
         )
         binding.textDestValor.text = getString(R.string.painel_kg, formatNumber(s.co2Kg))
-        binding.textDestEquiv.text = getString(R.string.inicio_co2_equiv, Impact.phoneChargeDays(s.co2Kg))
+        binding.textDestEquiv.showEquivalent(co2Equivalent(requireContext(), s.co2Kg))
         binding.textDestDelta.apply {
             val pct = s.changePercent
             isVisible = pct != null
@@ -84,7 +86,7 @@ class ImpactoFragment : Fragment() {
         binding.chart.contentDescription = chartDescription(ctx, title, s.period, s.bars, s.hasBarData)
 
         binding.textAguaValor.text = getString(R.string.painel_litros, formatNumber(s.waterL))
-        binding.textAguaEquiv.text = getString(R.string.inicio_agua_equiv, Impact.drinkingWaterDays(s.waterL))
+        binding.textAguaEquiv.showEquivalent(waterEquivalent(requireContext(), s.waterL))
         binding.textVegValor.text = s.vegMeals.toString()
         binding.textVegEquiv.text = getString(R.string.impacto_veg_co2, formatNumber(s.vegCo2Kg))
     }

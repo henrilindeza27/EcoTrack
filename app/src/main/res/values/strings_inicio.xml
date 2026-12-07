@@ -20,8 +20,6 @@
     <string name="inicio_impacto_hoje">Impacto de hoje</string>
     <string name="inicio_co2_evitado">CO2 evitado</string>
     <string name="inicio_agua_poupada">Água poupada</string>
-    <string name="inicio_co2_equiv">≈ %1$d dias a carregar o telemóvel</string>
-    <string name="inicio_agua_equiv">≈ %1$d dias de água para beber</string>
     <string name="painel_kg">%1$s kg</string>
     <string name="painel_litros">%1$s L</string>
     <string name="inicio_esta_semana">Esta semana</string>
@@ -39,9 +37,7 @@
     <string name="acao_xp">+%1$d XP</string>
     <string name="acao_impacto_titulo">Impacto desta ação</string>
     <string name="acao_co2">%1$s kg CO2 evitados</string>
-    <string name="acao_co2_equiv">≈ carregar o telemóvel durante %1$d dias</string>
     <string name="acao_agua">%1$s L de água poupados</string>
-    <string name="acao_agua_equiv">≈ %1$d dias de água para beber</string>
     <string name="acao_sync_pendente">Guardada neste dispositivo. Sincroniza sozinha quando houver ligação.</string>
     <string name="acao_sync_sincronizada">Sincronizada</string>
     <string name="acao_streak_um">Streak de 1 dia</string>

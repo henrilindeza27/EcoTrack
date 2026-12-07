@@ -6,10 +6,8 @@
     <string name="detalhe_origem_sensor">Sensores</string>
     <string name="detalhe_co2_titulo">CO2 evitado</string>
     <string name="detalhe_co2_valor">%1$s kg</string>
-    <string name="detalhe_co2_equiv">≈ %1$d dias a carregar o telemóvel</string>
     <string name="detalhe_agua_titulo">Água poupada</string>
     <string name="detalhe_agua_valor">%1$s L</string>
-    <string name="detalhe_agua_equiv">≈ %1$d dias de água para beber</string>
     <string name="detalhe_recompensa_titulo">Recompensa</string>
     <string name="detalhe_recompensa_valor">+%1$d XP</string>
     <string name="detalhe_link">Link: ecotrack://acao/%1$s</string>

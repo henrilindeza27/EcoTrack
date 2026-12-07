@@ -1,5 +1,8 @@
 package pt.ubi.di.pdm.ecotrack.ui.detalhe
 
+import pt.ubi.di.pdm.ecotrack.ui.co2Equivalent
+import pt.ubi.di.pdm.ecotrack.ui.waterEquivalent
+import pt.ubi.di.pdm.ecotrack.ui.showEquivalent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -25,7 +28,6 @@ import pt.ubi.di.pdm.ecotrack.appContainer
 import pt.ubi.di.pdm.ecotrack.data.local.ActionEntity
 import pt.ubi.di.pdm.ecotrack.databinding.FragmentDetalheBinding
 import pt.ubi.di.pdm.ecotrack.domain.ActionSource
-import pt.ubi.di.pdm.ecotrack.domain.Impact
 import pt.ubi.di.pdm.ecotrack.domain.SyncState
 import pt.ubi.di.pdm.ecotrack.ui.ARG_ACTION_ID
 import pt.ubi.di.pdm.ecotrack.ui.actionTitle
@@ -106,11 +108,11 @@ class DetalheFragment : Fragment() {
         if (a.waterL > 0 && a.co2Kg == 0.0) {
             binding.textImpactLabel.setText(R.string.detalhe_agua_titulo)
             binding.textImpactValue.text = getString(R.string.detalhe_agua_valor, formatNumber(a.waterL))
-            binding.textImpactEquiv.text = getString(R.string.detalhe_agua_equiv, Impact.drinkingWaterDays(a.waterL))
+            binding.textImpactEquiv.showEquivalent(waterEquivalent(requireContext(), a.waterL))
         } else {
             binding.textImpactLabel.setText(R.string.detalhe_co2_titulo)
             binding.textImpactValue.text = getString(R.string.detalhe_co2_valor, formatNumber(a.co2Kg))
-            binding.textImpactEquiv.text = getString(R.string.detalhe_co2_equiv, Impact.phoneChargeDays(a.co2Kg))
+            binding.textImpactEquiv.showEquivalent(co2Equivalent(requireContext(), a.co2Kg))
         }
         binding.textXp.text = getString(R.string.detalhe_recompensa_valor, a.xp)
 

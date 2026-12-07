@@ -8,9 +8,7 @@
     <string name="registar_label_horas">Horas</string>
     <string name="registar_impacto_titulo">Impacto estimado</string>
     <string name="registar_impacto_co2">%1$s kg CO2 poupados</string>
-    <string name="registar_impacto_co2_equiv">≈ carregar o telemóvel durante %1$d dias</string>
     <string name="registar_impacto_agua">%1$s L poupados</string>
-    <string name="registar_impacto_agua_equiv">≈ %1$d dias de água para beber</string>
     <string name="registar_medir_sensores">Medir com sensores e foto</string>
     <string name="registar_seta">&gt;</string>
     <string name="registar_guardar">Guardar ação</string>

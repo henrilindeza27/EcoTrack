@@ -34,7 +34,6 @@ class RegistarViewModelTest {
         val impact = vm().state.value.impact!!
         assertFalse(impact.isWater)
         assertEquals(1.2, impact.amount, 1e-9)
-        assertEquals(150, impact.days)
     }
 
     @Test fun impactShower() {
@@ -45,7 +44,6 @@ class RegistarViewModelTest {
         val impact = s.impact!!
         assertTrue(impact.isWater)
         assertEquals(45.0, impact.amount, 1e-9)
-        assertEquals(20, impact.days)
     }
 
     @Test fun validation() {
@@ -92,7 +90,7 @@ class RegistarViewModelTest {
         vm.setQuantity("7")
         vm.setCategory(Category.ENERGIA)
         var s = vm.state.value
-        assertEquals(listOf(ActionType.LUZES_DESLIGADAS), s.types)
+        assertEquals(listOf(ActionType.LUZES_DESLIGADAS, ActionType.ROUPA_SECA_AO_AR, ActionType.LAVAGEM_A_30), s.types)
         assertEquals(QuantityUnit.HORAS, s.unit)
         assertEquals("1", s.quantityText)
 

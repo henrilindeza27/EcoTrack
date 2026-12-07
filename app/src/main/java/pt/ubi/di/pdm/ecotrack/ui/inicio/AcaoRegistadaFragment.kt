@@ -1,5 +1,8 @@
 package pt.ubi.di.pdm.ecotrack.ui.inicio
 
+import pt.ubi.di.pdm.ecotrack.ui.co2Equivalent
+import pt.ubi.di.pdm.ecotrack.ui.waterEquivalent
+import pt.ubi.di.pdm.ecotrack.ui.showEquivalent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -19,7 +22,6 @@ import kotlinx.coroutines.launch
 import pt.ubi.di.pdm.ecotrack.R
 import pt.ubi.di.pdm.ecotrack.appContainer
 import pt.ubi.di.pdm.ecotrack.databinding.FragmentAcaoRegistadaBinding
-import pt.ubi.di.pdm.ecotrack.domain.Impact
 import pt.ubi.di.pdm.ecotrack.domain.SyncState
 import pt.ubi.di.pdm.ecotrack.ui.ARG_ACTION_ID
 import pt.ubi.di.pdm.ecotrack.ui.conquistas.medalName
@@ -80,10 +82,10 @@ class AcaoRegistadaFragment : Fragment() {
         binding.textXp.text = getString(R.string.acao_xp, s.xp)
         if (s.co2Kg > 0 || s.waterL <= 0) {
             binding.textImpacto.text = getString(R.string.acao_co2, formatNumber(s.co2Kg))
-            binding.textEquiv.text = getString(R.string.acao_co2_equiv, Impact.phoneChargeDays(s.co2Kg))
+            binding.textEquiv.showEquivalent(co2Equivalent(requireContext(), s.co2Kg))
         } else {
             binding.textImpacto.text = getString(R.string.acao_agua, formatNumber(s.waterL))
-            binding.textEquiv.text = getString(R.string.acao_agua_equiv, Impact.drinkingWaterDays(s.waterL))
+            binding.textEquiv.showEquivalent(waterEquivalent(requireContext(), s.waterL))
         }
         binding.textSync.setText(
             when (s.syncState) {

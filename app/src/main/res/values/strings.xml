@@ -29,6 +29,24 @@
     <string name="action_duche_curto">Duche de 5 min</string>
     <string name="action_reciclagem_vidro">Reciclagem de vidro</string>
     <string name="action_luzes_desligadas">Luzes desligadas</string>
+    <plurals name="equiv_telemovel">
+        <item quantity="one">≈ %1$d dia a carregar o telemóvel</item>
+        <item quantity="other">≈ %1$d dias a carregar o telemóvel</item>
+    </plurals>
+    <plurals name="equiv_agua">
+        <item quantity="one">≈ %1$d dia de água para beber</item>
+        <item quantity="other">≈ %1$d dias de água para beber</item>
+    </plurals>
+    <string name="equiv_telemovel_menos">≈ menos de 1 dia a carregar o telemóvel</string>
+    <string name="equiv_agua_menos">≈ menos de 1 dia de água para beber</string>
+    <string name="action_prato_vegano">Prato vegano</string>
+    <string name="action_sobras_aproveitadas">Sobras aproveitadas</string>
+    <string name="action_torneira_fechada">Torneira fechada a lavar os dentes</string>
+    <string name="action_loica_maquina_cheia">Loiça na máquina cheia</string>
+    <string name="action_reciclagem_plastico">Reciclagem de plástico e metal</string>
+    <string name="action_reciclagem_papel">Reciclagem de papel e cartão</string>
+    <string name="action_roupa_seca_ao_ar">Roupa a secar ao ar</string>
+    <string name="action_lavagem_a_30">Roupa lavada a 30 °C</string>
 
     <string name="impact_co2">%1$s kg CO2</string>
     <string name="impact_water">%1$s L</string>

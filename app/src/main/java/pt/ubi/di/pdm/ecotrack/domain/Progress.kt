@@ -86,7 +86,7 @@ object Progress {
     /** [range] null = desde sempre. */
     fun totals(actions: List<ActionEntity>, range: DateRange?, zone: ZoneId): Totals {
         val sel = live(actions).filter { inRange(it, range, zone) }
-        val veg = sel.filter { it.type == ActionType.PRATO_VEGETARIANO }
+        val veg = sel.filter { it.type in VEG_MEALS }
         return Totals(
             co2Kg = sel.sumOf { it.co2Kg },
             waterL = sel.sumOf { it.waterL },
@@ -143,7 +143,7 @@ object Progress {
             if (a.isNotEmpty()) add(Medal.PRIMEIRO_PASSO)
             if (best >= MEDAL_STREAK_WEEK) add(Medal.SETE_DIAS)
             if (count(Category.AGUA) >= MEDAL_WATER_ACTIONS) add(Medal.AGUA_AMIGA)
-            if (a.filter { it.type == ActionType.PRATO_VEGETARIANO }.sumOf { it.quantity } >= MEDAL_VEG_MEALS) add(Medal.VEGETARIANO)
+            if (a.filter { it.type in VEG_MEALS }.sumOf { it.quantity } >= MEDAL_VEG_MEALS) add(Medal.VEGETARIANO)
             if (km(ActionType.CAMINHAR) >= MEDAL_WALK_KM) add(Medal.PE_LEVE)
             if (best >= MEDAL_STREAK_MONTH) add(Medal.TRINTA_DIAS)
             if (count(Category.RECICLAGEM) >= MEDAL_RECYCLE_ACTIONS) add(Medal.RECICLADOR)
@@ -152,3 +152,6 @@ object Progress {
         }
     }
 }
+
+/** Refeições que contam para a medalha e o total "vegetariano" (um prato vegano também é vegetariano). */
+private val VEG_MEALS = setOf(ActionType.PRATO_VEGETARIANO, ActionType.PRATO_VEGANO)

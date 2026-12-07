@@ -1,5 +1,8 @@
 package pt.ubi.di.pdm.ecotrack.ui.inicio
 
+import pt.ubi.di.pdm.ecotrack.ui.co2Equivalent
+import pt.ubi.di.pdm.ecotrack.ui.waterEquivalent
+import pt.ubi.di.pdm.ecotrack.ui.showEquivalent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -92,8 +95,8 @@ class InicioFragment : Fragment() {
 
         binding.textCo2Hoje.text = getString(R.string.painel_kg, formatNumber(s.todayCo2Kg))
         binding.textAguaHoje.text = getString(R.string.painel_litros, formatNumber(s.todayWaterL))
-        binding.textCo2Equiv?.text = getString(R.string.inicio_co2_equiv, Impact.phoneChargeDays(s.todayCo2Kg))
-        binding.textAguaEquiv?.text = getString(R.string.inicio_agua_equiv, Impact.drinkingWaterDays(s.todayWaterL))
+        binding.textCo2Equiv?.showEquivalent(co2Equivalent(requireContext(), s.todayCo2Kg))
+        binding.textAguaEquiv?.showEquivalent(waterEquivalent(requireContext(), s.todayWaterL))
 
         binding.textSemanaCo2?.text = getString(R.string.painel_kg, formatNumber(s.weekCo2Kg))
         binding.textSemanaDelta?.apply {

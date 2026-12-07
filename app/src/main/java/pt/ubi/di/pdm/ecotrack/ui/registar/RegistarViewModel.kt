@@ -19,7 +19,7 @@ import pt.ubi.di.pdm.ecotrack.domain.QuantityUnit
 enum class QuantityError { NOT_POSITIVE, TOO_HIGH }
 
 /** [amount] é kg de CO2 ou litros (se [isWater]); [days] a equivalência mostrada por baixo. */
-data class ImpactPreview(val isWater: Boolean, val amount: Double, val days: Int)
+data class ImpactPreview(val isWater: Boolean, val amount: Double)
 
 data class RegistarUiState(
     val isEdit: Boolean,
@@ -49,8 +49,8 @@ data class RegistarUiState(
             val q = quantity?.takeIf { quantityError == null } ?: return null
             val co2 = Impact.co2Kg(type, q)
             val water = Impact.waterL(type, q)
-            return if (water > 0 && co2 == 0.0) ImpactPreview(true, water, Impact.drinkingWaterDays(water))
-            else ImpactPreview(false, co2, Impact.phoneChargeDays(co2))
+            return if (water > 0 && co2 == 0.0) ImpactPreview(true, water)
+            else ImpactPreview(false, co2)
         }
 
     val canSave: Boolean get() = !loading && !saving && quantityError == null

@@ -1,5 +1,8 @@
 package pt.ubi.di.pdm.ecotrack.ui.registar
 
+import pt.ubi.di.pdm.ecotrack.ui.co2Equivalent
+import pt.ubi.di.pdm.ecotrack.ui.waterEquivalent
+import pt.ubi.di.pdm.ecotrack.ui.showEquivalent
 import android.animation.ValueAnimator
 import android.content.res.ColorStateList
 import android.graphics.Typeface
@@ -135,9 +138,8 @@ class RegistarFragment : Fragment() {
         binding.cardImpacto.isInvisible = impact == null
         if (impact != null) {
             binding.iconeImpacto.setImageResource(if (impact.isWater) R.drawable.descobrir_ic_agua else R.drawable.descobrir_ic_folha)
-            binding.textImpactoEquiv.text = getString(
-                if (impact.isWater) R.string.registar_impacto_agua_equiv else R.string.registar_impacto_co2_equiv,
-                impact.days,
+            binding.textImpactoEquiv.showEquivalent(
+                if (impact.isWater) waterEquivalent(requireContext(), impact.amount) else co2Equivalent(requireContext(), impact.amount),
             )
             showImpact(impact.amount, impact.isWater)
         }
