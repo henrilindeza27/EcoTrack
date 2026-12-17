@@ -4,6 +4,7 @@ import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.SetOptions
 import com.google.firebase.firestore.Source
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
@@ -22,7 +23,8 @@ import kotlin.random.Random
  * Ver as regras em `firestore.rules` (todos os autenticados leem; cada um só escreve o seu).
  *
  * GLOBAL: publica primeiro o valor desta conta (melhor esforço: se falhar, o ranking lê-se na mesma),
- * depois lê as entradas com `week` desta semana e devolve as outras pessoas, ordenadas.
+ * depois lê todas as entradas e devolve as outras pessoas, ordenadas; sem valor desta semana contam 0.
+ * Cada conta também se publica no fim de cada sincronização ([publishMine]), mesmo sem abrir a Comunidade.
  * AMIGOS: publica da mesma forma e lê `users/{uid}/friends` (nome guardado ao adicionar) e as
  * entradas do leaderboard desses amigos; quem ainda não tem valor desta semana aparece com 0.
  *
@@ -48,10 +50,10 @@ class FirestoreCommunityApi(
                 val week = weekId(now, zone)
                 publish(me, week, weekCo2(actions(), now, zone))
                 if (scope == RankScope.AMIGOS) return@withTimeoutOrNull FetchResult.Success(friendsRanking(me.userId, week))
-                // shortcut: lê todas as entradas da semana e ordena aqui (evita um índice composto);
+                // shortcut: lê as entradas de todas as contas e ordena aqui (uma leitura por conta);
                 // com milhares de utilizadores criar o índice week+co2Kg e usar orderBy/limit.
-                val docs = db.collection(COLLECTION).whereEqualTo("week", week).get(Source.SERVER).await().documents
-                FetchResult.Success(rankingFrom(docs.map { it.id to it.data }, me.userId))
+                val docs = db.collection(COLLECTION).get(Source.SERVER).await().documents
+                FetchResult.Success(rankingFrom(docs.map { it.id to it.data }, me.userId, week))
             } ?: FetchResult.Unavailable("timeout")
         } catch (e: CancellationException) {
             throw e
@@ -60,7 +62,16 @@ class FirestoreCommunityApi(
         }
     }
 
-    private suspend fun publish(me: Session, week: String, co2Kg: Double) {
+    override suspend fun publishMine() {
+        val me = session() ?: return
+        withTimeoutOrNull(TIMEOUT_MS) {
+            val now = clock()
+            // Ao entrar na conta isto pode correr antes de restorePhoto: não apagar a foto que está na entrada.
+            publish(me, weekId(now, zone), weekCo2(actions(), now, zone), keepPhoto = true)
+        }
+    }
+
+    private suspend fun publish(me: Session, week: String, co2Kg: Double, keepPhoto: Boolean = false) {
         try {
             // set sem merge: sem foto local, o campo `photo` sai da entrada (remover a foto funciona igual).
             val entry = mutableMapOf<String, Any>(
@@ -70,7 +81,8 @@ class FirestoreCommunityApi(
                 "updatedAt" to FieldValue.serverTimestamp(),
             )
             photo(me.userId)?.takeIf { it.length <= MAX_PHOTO }?.let { entry["photo"] = it }
-            db.collection(COLLECTION).document(me.userId).set(entry).await()
+            val doc = db.collection(COLLECTION).document(me.userId)
+            (if (keepPhoto) doc.set(entry, SetOptions.merge()) else doc.set(entry)).await()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -207,13 +219,16 @@ class FirestoreCommunityApi(
     }
 }
 
-/** Documentos (id, dados) -> as outras pessoas, por CO2 descendente, no máximo [FirestoreCommunityApi.TOP]. Ignora ilegíveis. */
-internal fun rankingFrom(docs: List<Pair<String, Map<String, Any?>?>>, myUid: String): List<RankEntry> =
+/**
+ * Documentos (id, dados) -> as outras pessoas, por CO2 descendente, no máximo [FirestoreCommunityApi.TOP].
+ * Uma entrada de outra semana conta com 0. Ignora ilegíveis.
+ */
+internal fun rankingFrom(docs: List<Pair<String, Map<String, Any?>?>>, myUid: String, week: String): List<RankEntry> =
     docs.asSequence()
         .filter { it.first != myUid }
         .mapNotNull { (id, m) ->
             val name = m?.get("name") as? String ?: return@mapNotNull null
-            val co2 = (m["co2Kg"] as? Number)?.toDouble() ?: return@mapNotNull null
+            val co2 = if (m["week"] == week) (m["co2Kg"] as? Number)?.toDouble() ?: return@mapNotNull null else 0.0
             RankEntry(name, co2, (m["photo"] as? String)?.takeIf { it.isNotEmpty() }, id)
         }
         .sortedByDescending { it.co2Kg }

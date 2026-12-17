@@ -31,7 +31,8 @@ class ReminderScheduler(private val context: Context, private val clock: Clock =
             .setInitialDelay(delay.toMillis(), TimeUnit.MILLISECONDS)
             .setConstraints(constraints(settings.wifiOnly))
             .build()
-        wm.enqueueUniquePeriodicWork(UNIQUE_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
+        // Não UPDATE: depois da primeira execução ignora o novo initialDelay e a hora escolhida não mudava.
+        wm.enqueueUniquePeriodicWork(UNIQUE_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request)
     }
 
     /** "Adiar": um lembrete único daqui a 1 hora (sujeito às mesmas regras do worker). */

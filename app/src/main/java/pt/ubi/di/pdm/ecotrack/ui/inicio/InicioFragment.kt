@@ -26,11 +26,15 @@ import pt.ubi.di.pdm.ecotrack.databinding.FragmentInicioBinding
 import pt.ubi.di.pdm.ecotrack.databinding.ItemInicioDiaBinding
 import pt.ubi.di.pdm.ecotrack.domain.Impact
 import pt.ubi.di.pdm.ecotrack.domain.Period
+import pt.ubi.di.pdm.ecotrack.profile.profilePhotos
+import pt.ubi.di.pdm.ecotrack.settings.settings
 import pt.ubi.di.pdm.ecotrack.sync.observeOnline
 import pt.ubi.di.pdm.ecotrack.ui.ARG_ACTION_ID
 import pt.ubi.di.pdm.ecotrack.ui.formatNumber
 import pt.ubi.di.pdm.ecotrack.ui.impacto.chartDescription
 import pt.ubi.di.pdm.ecotrack.ui.impacto.chartLabels
+import pt.ubi.di.pdm.ecotrack.ui.perfil.NotificationAsk
+import pt.ubi.di.pdm.ecotrack.ui.show
 import pt.ubi.di.pdm.ecotrack.ui.sync.bind
 
 class InicioFragment : Fragment() {
@@ -49,6 +53,9 @@ class InicioFragment : Fragment() {
         }
     }
 
+    /** Recusar desliga o lembrete, por isso não se volta a pedir até o utilizador o ligar outra vez. */
+    private val askNotifications = NotificationAsk(this) { appContainer.settings.update { it.copy(dailyReminder = false) } }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentInicioBinding.inflate(inflater, container, false)
         return binding.root
@@ -66,6 +73,8 @@ class InicioFragment : Fragment() {
                 group.addView(dia.root)
             }
         }
+        val settings = appContainer.settings.state.value
+        if (savedInstanceState == null && settings.notificationsEnabled && settings.dailyReminder) askNotifications.ask()
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.state.collect { render(it) } }
         }
@@ -74,7 +83,13 @@ class InicioFragment : Fragment() {
     private fun render(s: InicioUiState) {
         val ctx = requireContext()
         binding.syncBanner.bind(s.banner)
-        binding.textInitial?.text = s.initial
+        binding.textGreeting.text =
+            if (s.firstName.isEmpty()) getString(R.string.inicio_ola) else getString(R.string.inicio_ola_nome, s.firstName)
+        // O layout de tablet não tem avatar.
+        binding.avatar?.show(
+            s.firstName,
+            appContainer.authRepository.session.value?.let { appContainer.profilePhotos.bitmap(it.userId) },
+        )
         val streak = streakText(ctx, s.streak)
         binding.textStreak.text = streak
 

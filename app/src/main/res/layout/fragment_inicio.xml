@@ -24,15 +24,11 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/text_initial"
+                <include
+                    android:id="@+id/avatar"
+                    layout="@layout/view_avatar"
                     android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_circle_container"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="?attr/colorOnPrimaryContainer" />
+                    android:layout_height="48dp" />
 
                 <TextView
                     android:id="@+id/text_greeting"

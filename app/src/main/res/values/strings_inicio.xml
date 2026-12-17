@@ -1,6 +1,7 @@
 <resources>
     <!-- 03 Início -->
-    <string name="inicio_ola">Olá, eco-herói!</string>
+    <string name="inicio_ola">Olá!</string>
+    <string name="inicio_ola_nome">Olá, %1$s!</string>
     <string name="inicio_streak_titulo">Streak diário</string>
     <string name="inicio_streak_um">1 dia seguido</string>
     <string name="inicio_streak_varios">%1$d dias seguidos</string>

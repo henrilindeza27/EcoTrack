@@ -18,19 +18,25 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import pt.ubi.di.pdm.ecotrack.EcoTrackApp
+import pt.ubi.di.pdm.ecotrack.community.communityRepository
 import java.util.concurrent.TimeUnit
 
 /**
  * CONTRATO: corre `appContainer.syncEngine.sync()` (obtido de `applicationContext as EcoTrackApp`).
- * DONE -> Result.success(); RETRY -> Result.retry(); AUTH_REQUIRED -> Result.failure().
+ * DONE -> publica o valor da semana no ranking e Result.success(); RETRY -> Result.retry(); AUTH_REQUIRED -> Result.failure().
  */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result =
-        when ((applicationContext as EcoTrackApp).container.syncEngine.sync()) {
-            SyncOutcome.DONE -> Result.success()
+    override suspend fun doWork(): Result {
+        val container = (applicationContext as EcoTrackApp).container
+        return when (container.syncEngine.sync()) {
+            SyncOutcome.DONE -> {
+                container.communityRepository.api.publishMine()
+                Result.success()
+            }
             SyncOutcome.RETRY -> Result.retry()
             SyncOutcome.AUTH_REQUIRED -> Result.failure()
         }
+    }
 }
 
 /**

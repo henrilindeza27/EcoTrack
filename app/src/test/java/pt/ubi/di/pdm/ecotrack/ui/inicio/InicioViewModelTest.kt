@@ -100,12 +100,12 @@ class InicioViewModelTest {
         assertEquals(listOf(0.0, 0.0, 2.4, 2.4, 0.0, 0.0, 0.0), s.weekBars.map { Math.round(it.co2Kg * 10) / 10.0 })
     }
 
-    @Test fun initialFromSessionName() = runTest {
-        assertEquals("A", vm().value.initial)
+    @Test fun firstNameFromSessionName() = runTest {
+        assertEquals("ana", vm().value.firstName)
         name.value = "  bruno silva"
-        assertEquals("B", vm().value.initial)
+        assertEquals("bruno", vm().value.firstName)
         name.value = null
-        assertEquals("", vm().value.initial)
+        assertEquals("", vm().value.firstName)
     }
 
     @Test fun bannerFollowsSyncSummary() = runTest {

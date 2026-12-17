@@ -8,6 +8,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.WorkManagerTestInitHelper
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,9 +17,11 @@ import pt.ubi.di.pdm.ecotrack.settings.Settings
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
+import java.time.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
 class ReminderSchedulerTest {
+    private val HOUR = 3_600_000L
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val clock = Clock.fixed(Instant.parse("2026-11-25T18:00:00Z"), ZoneId.of("UTC"))
     private val scheduler = ReminderScheduler(context, clock)
@@ -40,6 +43,20 @@ class ReminderSchedulerTest {
         val active = infos().filter { it.state == WorkInfo.State.ENQUEUED }
         assertEquals(1, active.size)
         assertEquals(1, infos().size)
+    }
+
+    @Test fun changingTheTimeAfterTheFirstRunReschedulesToTheNewTime() {
+        val scheduler = ReminderScheduler(context, Clock.systemUTC())
+        scheduler.apply(Settings())
+        val first = infos().single()
+        WorkManagerTestInitHelper.getTestDriver(context)!!.setInitialDelayMet(first.id)
+        // Depois de correr, a próxima execução fica marcada para daqui a um período (24 h).
+        repeat(250) { if (infos().single().nextScheduleTimeMillis < System.currentTimeMillis() + 23 * HOUR) Thread.sleep(20) }
+        assertTrue(infos().single().nextScheduleTimeMillis > System.currentTimeMillis() + 23 * HOUR)
+
+        val target = ZonedDateTime.now(ZoneId.of("UTC")).plusHours(2)
+        scheduler.apply(Settings(reminderHour = target.hour, reminderMinute = target.minute))
+        assertTrue(infos().single().nextScheduleTimeMillis <= System.currentTimeMillis() + 2 * HOUR)
     }
 
     @Test fun turningOffOrDisablingNotificationsCancels() {

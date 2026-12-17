@@ -34,6 +34,9 @@ enum class AddFriendResult { ADDED, NOT_FOUND, SELF, FAILED }
 interface CommunityApi {
     suspend fun weeklyRanking(scope: RankScope): FetchResult<List<RankEntry>>
 
+    /** Publica o valor desta conta sem ler o ranking (melhor esforço: nunca falha). Nada a fazer na simulação. */
+    suspend fun publishMine() = Unit
+
     /** Código curto desta conta, para outra pessoa a adicionar; null se agora não for possível obtê-lo. */
     suspend fun myFriendCode(): String?
 

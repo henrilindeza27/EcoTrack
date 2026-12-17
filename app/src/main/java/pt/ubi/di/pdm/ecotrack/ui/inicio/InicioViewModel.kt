@@ -54,7 +54,7 @@ data class RecentAction(
 )
 
 data class InicioUiState(
-    val initial: String = "",
+    val firstName: String = "",
     val banner: SyncBanner? = null,
     val streak: Int = 0,
     /** Segunda a domingo. */
@@ -93,7 +93,7 @@ class InicioViewModel(
         val weekCo2 = Progress.totals(actions, week, zone).co2Kg
         val prevWeekCo2 = Progress.totals(actions, Progress.previousRange(Period.WEEK, today)!!, zone).co2Kg
         InicioUiState(
-            initial = name?.trim()?.firstOrNull()?.uppercase().orEmpty(),
+            firstName = name?.trim()?.substringBefore(' ').orEmpty(),
             banner = syncBanner(summary, isOnline),
             streak = Progress.currentStreak(actions, today, zone),
             week = Progress.weekDays(actions, today, zone),

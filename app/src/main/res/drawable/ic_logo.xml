@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O logótipo sem margens nem fundo: notificações e ecrã Entrar. A cor vem de quem o usa. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <group
+        android:translateX="-25.3"
+        android:translateY="-30.7">
+        <path
+            android:fillColor="@android:color/white"
+            android:fillType="evenOdd"
+            android:pathData="M34,74 C26,50 44,33 75,33 C75,64 58,82 34,74 Z M46.62,54.38 L51.20,58.96 L62.12,44.68 A3,3 0 0 1 66.88,48.32 L53.88,65.32 A3,3 0 0 1 49.38,65.62 L42.38,58.62 A3,3 0 0 1 46.62,54.38 Z" />
+        <path
+            android:pathData="M36,72 L29.5,78.5"
+            android:strokeWidth="4"
+            android:strokeColor="@android:color/white"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

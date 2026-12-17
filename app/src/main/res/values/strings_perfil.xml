@@ -53,6 +53,8 @@
     </plurals>
     <string name="perfil_notif_simples">Já registaste a tua ação de hoje?</string>
     <string name="perfil_notif_corpo">Regista uma ação antes das 23:59.</string>
+    <string name="perfil_notif_feito">Já registaste uma ação hoje. Boa!</string>
+    <string name="perfil_notif_feito_corpo">Queres juntar mais uma?</string>
     <string name="perfil_notif_registar">Registar agora</string>
     <string name="perfil_notif_adiar">Adiar</string>
 
@@ -64,7 +66,6 @@
     <string name="lembretes_streak">Avisar se o streak estiver em risco</string>
     <string name="lembretes_previsualizacao">Pré-visualização</string>
     <string name="lembretes_preview_origem">EcoTrack · agora</string>
-    <string name="lembretes_preview_sem_streak">Ainda não registaste nenhuma ação hoje</string>
     <string name="lembretes_definicoes">Definições</string>
     <string name="lembretes_permissao_ativa">Permissão de notificações: ativa</string>
     <string name="lembretes_permissao_desativada">Permissão de notificações: desativada</string>

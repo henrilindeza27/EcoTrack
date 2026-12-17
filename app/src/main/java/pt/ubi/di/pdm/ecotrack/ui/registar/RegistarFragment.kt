@@ -200,9 +200,9 @@ class RegistarFragment : Fragment() {
         )
 
     private fun styleType(card: ItemRegistarTipoBinding, selected: Boolean) {
-        if (card.root.isChecked == selected && card.root.tag != null) return
-        card.root.tag = Unit
-        card.root.isChecked = selected
+        // isSelected e não isChecked: um MaterialCardView que não é checkable ignora isChecked.
+        if (card.root.isSelected == selected) return
+        card.root.isSelected = selected
         card.root.strokeWidth = if (selected) (2 * resources.displayMetrics.density).toInt() else 0
         card.root.setCardBackgroundColor(color(if (selected) MR.attr.colorPrimaryContainer else MR.attr.colorSurfaceContainer))
         card.visto.isInvisible = !selected

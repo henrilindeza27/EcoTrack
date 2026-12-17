@@ -6,6 +6,7 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -24,6 +25,8 @@ import kotlinx.coroutines.launch
 import pt.ubi.di.pdm.ecotrack.R
 import pt.ubi.di.pdm.ecotrack.appContainer
 import pt.ubi.di.pdm.ecotrack.databinding.FragmentLembretesBinding
+import pt.ubi.di.pdm.ecotrack.reminders.body
+import pt.ubi.di.pdm.ecotrack.reminders.title
 import pt.ubi.di.pdm.ecotrack.settings.settings
 import java.time.DayOfWeek
 import java.time.format.TextStyle
@@ -66,7 +69,10 @@ class LembretesFragment : Fragment() {
                 contentDescription = day.getDisplayName(TextStyle.FULL, pt)
                 isCheckable = true
                 isCheckedIconVisible = false
-                setOnCheckedChangeListener { _, _ -> onDaysChanged() }
+                setChipBackgroundColorResource(R.color.lembretes_dia_fundo)
+                setTextColor(AppCompatResources.getColorStateList(context, R.color.lembretes_dia_texto))
+                // Clique e não OnCheckedChange: este também dispara em render() e gravava dias a menos.
+                setOnClickListener { onDaysChanged() }
                 binding.chipGroupDays.addView(this)
             }
         }
@@ -114,9 +120,8 @@ class LembretesFragment : Fragment() {
         binding.switchStreak.isChecked = s.streakAlert
         binding.textTime.text = getString(R.string.perfil_hora_valor, s.reminderHour, s.reminderMinute)
         chips.forEach { (day, chip) -> if (chip.isChecked != (day in s.reminderDays)) chip.isChecked = day in s.reminderDays }
-        binding.textPreviewTitle.text =
-            if (state.streak > 0) resources.getQuantityString(R.plurals.perfil_streak_risco, state.streak, state.streak)
-            else getString(R.string.lembretes_preview_sem_streak)
+        binding.textPreviewTitle.text = state.preview.title(resources)
+        binding.textPreviewBody.text = state.preview.body(resources)
     }
 
     private fun onDaysChanged() {

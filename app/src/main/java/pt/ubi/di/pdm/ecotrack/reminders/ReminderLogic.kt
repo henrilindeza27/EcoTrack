@@ -8,6 +8,9 @@ import java.time.ZonedDateTime
 sealed interface ReminderMessage {
     data class Streak(val days: Int) : ReminderMessage
     data object Simple : ReminderMessage
+
+    /** Já há uma ação hoje: avisa na mesma, sem dizer que o streak está em risco. */
+    data object Done : ReminderMessage
 }
 
 /** Dias consecutivos com ação, a contar de hoje ou, se hoje ainda não há, de ontem. */
@@ -29,7 +32,13 @@ fun reminderMessage(
     actionDays: Set<LocalDate>,
 ): ReminderMessage? {
     if (!settings.notificationsEnabled || !settings.dailyReminder || !permitted) return null
-    if (today.dayOfWeek !in settings.reminderDays || today in actionDays) return null
+    if (today.dayOfWeek !in settings.reminderDays) return null
+    return messageFor(settings, today, actionDays)
+}
+
+/** O texto do lembrete de [today], também usado na pré-visualização dos Lembretes. */
+fun messageFor(settings: Settings, today: LocalDate, actionDays: Set<LocalDate>): ReminderMessage {
+    if (today in actionDays) return ReminderMessage.Done
     val streak = currentStreak(actionDays, today)
     return if (settings.streakAlert && streak > 0) ReminderMessage.Streak(streak) else ReminderMessage.Simple
 }

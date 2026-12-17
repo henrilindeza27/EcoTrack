@@ -32,7 +32,10 @@ class ReminderLogicTest {
         assertNull(message(permitted = false))
     }
 
-    @Test fun silentWhenThereIsAnActionToday() = assertNull(message(days = setOf(wednesday)))
+    @Test fun actionTodayStillNotifiesWithItsOwnText() {
+        assertEquals(ReminderMessage.Done, message(days = setOf(wednesday, wednesday.minusDays(1))))
+        assertNull(message(today = saturday, days = setOf(saturday)))
+    }
 
     @Test fun streakAtRiskUsesTheStreakMessage() {
         val days = setOf(wednesday.minusDays(1), wednesday.minusDays(2), wednesday.minusDays(3))

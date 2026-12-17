@@ -11,6 +11,8 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import pt.ubi.di.pdm.ecotrack.databinding.ActivityMainBinding
+import pt.ubi.di.pdm.ecotrack.reminders.ReminderScheduler
+import pt.ubi.di.pdm.ecotrack.settings.settings
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,7 +43,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Ao abrir a app: envia o que ficou pendente e atualiza os dados do servidor.
-        if (savedInstanceState == null) container.syncScheduler.requestSync()
+        if (savedInstanceState == null) {
+            container.syncScheduler.requestSync()
+            // O lembrete vem ligado por omissão: sem isto só ficava agendado depois de mexer nas definições.
+            if (container.authRepository.session.value != null) ReminderScheduler(this).apply(container.settings.state.value)
+        }
     }
 
     private companion object {

@@ -8,7 +8,6 @@
 
     <!-- Entrar -->
     <string name="auth_entrar_title">Entrar</string>
-    <string name="auth_logo_eco">Eco</string>
     <string name="auth_logo_nome">EcoTrack</string>
     <string name="auth_email">Email</string>
     <string name="auth_palavra_passe">Palavra-passe</string>

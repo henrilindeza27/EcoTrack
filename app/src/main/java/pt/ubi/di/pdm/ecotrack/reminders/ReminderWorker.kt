@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.NavDeepLinkBuilder
@@ -35,6 +36,15 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 }
 
+fun ReminderMessage.title(res: Resources): String = when (this) {
+    is ReminderMessage.Streak -> res.getQuantityString(R.plurals.perfil_streak_risco, days, days)
+    ReminderMessage.Simple -> res.getString(R.string.perfil_notif_simples)
+    ReminderMessage.Done -> res.getString(R.string.perfil_notif_feito)
+}
+
+fun ReminderMessage.body(res: Resources): String =
+    res.getString(if (this == ReminderMessage.Done) R.string.perfil_notif_feito_corpo else R.string.perfil_notif_corpo)
+
 object ReminderNotifier {
     const val CHANNEL_ID = "reminders"
     const val ACTION_SNOOZE = "pt.ubi.di.pdm.ecotrack.reminders.SNOOZE"
@@ -48,10 +58,6 @@ object ReminderNotifier {
             NotificationChannel(CHANNEL_ID, res.getString(R.string.perfil_notif_canal), NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = res.getString(R.string.perfil_notif_canal_desc) },
         )
-        val title = when (message) {
-            is ReminderMessage.Streak -> res.getQuantityString(R.plurals.perfil_streak_risco, message.days, message.days)
-            ReminderMessage.Simple -> res.getString(R.string.perfil_notif_simples)
-        }
         val open = NavDeepLinkBuilder(context)
             .setGraph(R.navigation.nav_graph)
             .setDestination(R.id.registarFragment)
@@ -62,9 +68,10 @@ object ReminderNotifier {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.perfil_ic_notification)
-            .setContentTitle(title)
-            .setContentText(res.getString(R.string.perfil_notif_corpo))
+            .setSmallIcon(R.drawable.ic_logo)
+            .setColor(context.getColor(R.color.eco_primary))
+            .setContentTitle(message.title(res))
+            .setContentText(message.body(res))
             .setContentIntent(open)
             .setAutoCancel(true)
             .addAction(0, res.getString(R.string.perfil_notif_registar), open)
